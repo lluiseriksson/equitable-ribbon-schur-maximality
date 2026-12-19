@@ -40,10 +40,10 @@ def check_ast_zero_float(path):
 
 
 def celltr_ok_bin(delta, gamma):
-    """Exact binary translation of Tom-van Willigenburg Theorem 3.1.
+    """Exact binary translation of Tom-van Willigenburg Theorem 33 (arXiv:1711.10000v2).
 
     Returns True iff delta . 1 . 0 . gamma <=_s delta . 0 . 1 . gamma holds
-    by Theorem 3.1 for all integers a' > a >= 1 (0 <-> a, 1 <-> a').
+    by Theorem 33 for all integers a' > a >= 1 (0 <-> a, 1 <-> a').
     """
     ds = delta[::-1]
     ld = len(ds)
