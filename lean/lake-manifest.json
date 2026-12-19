@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«equitable-ribbons»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

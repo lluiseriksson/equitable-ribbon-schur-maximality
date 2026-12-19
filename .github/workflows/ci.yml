@@ -1,0 +1,60 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-and-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Layer 1 exact zero-float verification
+        run: python verify_zero_float.py
+      - name: Layer 2 high-precision numerical cross-check (50 dps mpmath)
+        run: python hp_check.py
+      - name: Layer 3 pytest suite (-W error)
+        run: pytest -W error -v
+      - name: Check SHA256SUMS (LF)
+        run: sha256sum -c SHA256SUMS
+
+  lean-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Pure-Init Lean library and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > /tmp/audit_axioms.out
+          cat /tmp/audit_axioms.out
+          python3 -c '
+          import re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          txt = open("/tmp/audit_axioms.out").read()
+          blocks = re.findall(r"'\''([^'\'']+)'\'' depends on axioms: \[([^\]]*)\]", txt)
+          assert len(blocks) == 45, f"expected 45 axiom reports, got {len(blocks)}"
+          for name, ax in blocks:
+              axs = {a.strip() for a in ax.split(",") if a.strip()}
+              assert axs <= allowed, f"{name} uses disallowed axioms: {axs - allowed}"
+          assert "sorryAx" not in txt
+          print(f"Verified {len(blocks)} Lean declarations with axioms <= {sorted(allowed)}")
+          '
+      - name: Run leanchecker --fresh
+        working-directory: lean
+        run: |
+          lake env leanchecker --fresh EquitableRibbons || leanchecker --fresh EquitableRibbons
+      - name: Verify TeX parity against results.json and Lean audit
+        run: |
+          python3 scripts/check_tex_parity.py --axioms-log /tmp/audit_axioms.out

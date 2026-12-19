@@ -1,0 +1,627 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Rposet}{\mathcal{R}}
+\newcommand{\wmax}{w_{\max}}
+\newcommand{\prect}{\preceq_{\mathrm{ct}}}
+\newcommand{\rev}{\ast}
+
+\title[Schur-Maximality of Box Diagonal Diagrams]{Schur-Maximality of Box Diagonal Diagrams in Infinite and Bounded-Parameter Families of Equitable Ribbon Posets}
+
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Rposet((a')^n a^m)$ denote the poset of ribbon Schur functions indexed by compositions with $n$ parts equal to $a'$ and $m$ parts equal to $a$ ($a' > a \ge 1$), ordered by Schur-positivity $r_\alpha \ge_s r_\beta$ (meaning $r_\alpha - r_\beta$ expands nonnegatively in the Schur basis). For equitable ribbons ($a' = a+1$), Conjecture~12 of Tom and van Willigenburg (arXiv:1711.10000v2; \emph{Electron.\ J.\ Combin.}\ 25(2), 2018, \#P2.30), derived from Conjecture~1.3 of McNamara and van Willigenburg (\emph{European J.\ Combin.}\ 33, 2012, 1190-1206), asserts that the box diagonal diagram $P_{n+m, (n+m)a-m+1}$ is the unique maximal element of $\Rposet((a+1)^n a^m)$.
+
+We prove unconditionally and purely analytically (given~\cite[Theorem~4.1]{BTVW2006} and~\cite[Definition~9, Theorem~33]{TvW2018}) that this statement holds in the stronger form of admitting a unique greatest Schur-equivalence class (and hence a unique greatest element up to reversal whenever $a' < 2a$, including all equitable ribbons $a' = a+1$), simultaneously for all integers $a' > a \ge 1$, in four infinite families:
+(1) $m = d(n+1)$ for all $n, d \ge 0$ (strengthening Corollary~80 of~\cite{TvW2018} from maximality to unique greatest element);
+(2) $n = q(m-1)$ for all $m \ge 2$ and $q \ge 0$;
+(3) $n \le 3$ for all $m \ge 0$; and
+(4) $m \le 5$ for all $n \ge 0$.
+In each case the proof reduces Theorem~33 of~\cite{TvW2018} to a parameter-free relation on binary words over $\{0,1\}$ governed by explicit $L^1$ prefix-sum or lexicographic quadratic potentials, with no computer assistance used in Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m}.
+
+Separately, to determine the exact boundary of adjacent binary cell-transfer alone, we execute a finite exact-integer census over all $112$ parameter pairs $(n,m)$ with $n,m \ge 1$ and $4 \le n+m \le 16$ (all pairs for $n+m \le 14$, and $\min(n,m) \le 6$ for $n+m \in \{15,16\}$), totaling $41{,}628$ reversal classes. In $111$ of the $112$ pairs, the box diagonal word is the unique adjacent cell-transfer sink; the sole exception is $(n,m)=(6,8)$ ($1{,}519$ classes), which has two extra sinks whose differences from the box diagonal word are verified by exact integer Pieri expansion at $(a,a')=(1,2)$ ($N=20$) to be strictly Schur-positive. Additional finite exact Python checks, a 50-digit \texttt{mpmath} numerical cross-check (not a proof of exactness), and a Pure-\texttt{Init} Lean~4.36.0 formalization of $45$ core discrete lemmas, potential drops, sink classifications, and $(6,8)$ sink witnesses are documented separately in Appendix~A.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\alpha = (\alpha_1, \dots, \alpha_R)$ be a composition of $N$, and let $r_\alpha$ denote the associated ribbon Schur function (the skew Schur function of the connected skew diagram with no $2 \times 2$ subdiagram whose row lengths are $\alpha_1, \dots, \alpha_R$). A symmetric function is \emph{Schur-positive} if all coefficients in its expansion into the Schur basis $\{s_\lambda\}$ are nonnegative. This induces a preorder on compositions of $N$ via $\alpha \ge_s \beta$ if $r_\alpha - r_\beta$ is Schur-positive, and a partial order on Schur-equivalence classes $[\alpha] = \{\beta : r_\beta = r_\alpha\}$.
+
+By the theorem of Billera, Thomas, and van Willigenburg~\cite[Theorem~4.1]{BTVW2006}, two compositions $\alpha$ and $\beta$ satisfy $r_\alpha = r_\beta$ if and only if they admit factorizations $\alpha = \alpha^1 \circ \dots \circ \alpha^k$ and $\beta = \beta^1 \circ \dots \circ \beta^k$ (with respect to the composition operation $\circ$ built from concatenation and near-concatenation) such that $\beta^i \in \{\alpha^i, (\alpha^i)^\rev\}$ for each $i$, where $\gamma^\rev = (\gamma_{\ell(\gamma)}, \dots, \gamma_1)$ denotes reversal. In particular, $r_\alpha = r_{\alpha^\rev}$ always holds.
+
+McNamara and van Willigenburg~\cite{MvW2012} proved that any connected skew shape that is maximal under Schur-positivity among all connected skew shapes of size $N$ must be an \emph{equitable ribbon}, meaning that all of its row lengths belong to $\{a, a+1\}$ for some positive integer $a$. They conjectured the unique maximal elements in~\cite[Conjecture~1.3]{MvW2012}. (Throughout, theorem, lemma, corollary, definition, and conjecture numbers for~\cite{TvW2018} follow the globally consecutive numbering of arXiv:1711.10000v2; note that~\cite{TvW2018} attributes this conjecture to ``McNamara and Pylyavskyy'' in prose while citing~\cite[Conjecture~1.3]{MvW2012}.)
+
+Let $\Rposet((a')^n a^m)$ denote the poset of ribbon Schur functions indexed by compositions with $n$ parts equal to $a'$ and $m$ parts equal to $a$, where $a' > a \ge 1$ and $n, m \ge 0$ (not both zero). When $a' = a+1$, these are the equitable ribbon posets $\Rposet((a+1)^n a^m)$ of~\cite{TvW2018}. For $R = n+m \ge 1$ and $S = Ra - m + 1$, the box diagonal diagram $P_{R,S}$ is defined in~\cite[Definition~9]{TvW2018} as the skew shape consisting of those cells of an $R \times S$ grid whose interior or top-left corner is intercepted by the main diagonal line $y = \frac{R}{S}x$ from $(0,0)$ to $(S,R)$. Conjecture~12 of~\cite{TvW2018} states that for every $a \ge 1$ and $n, m \ge 0$, $P_{n+m, (n+m)a-m+1}$ is the unique maximal element of $\Rposet((a+1)^n a^m)$.
+
+Prior partial confirmations in~\cite{TvW2018} cover the chain cases $n=1$, $m=1$, and $(n,m) \in \{(2,2),(2,3)\}$ (Theorem~35), the case $m=2$ (Corollary~53), and maximality (without establishing dominance over all elements) for $m = d(n+1)$ (Corollary~80).
+
+\subsection*{Main results}
+Define the canonical binary word $\wmax(n,m) \in \{0,1\}^{n+m}$ as follows: for $m=0$, set $\wmax(n,0) = 1^n$; for $m \ge 1$, set $R = n+m$ and place $1$'s precisely at the $n$ positions
+\begin{equation}\label{eq:wmax-def}
+  i_t = \left\lceil \frac{tR}{n+1} \right\rceil \qquad (1 \le t \le n),
+\end{equation}
+and $0$'s at all remaining positions (including position $R$). Given integers $a' > a \ge 1$, let $\iota_{a,a'}(w)$ denote the composition obtained from a binary word $w \in \{0,1\}^{n+m}$ by substituting $0 \mapsto a$ and $1 \mapsto a'$. By Proposition~\ref{prop:boxdiag}(1) below, for $a' = a+1$ and $m \ge 1$ the composition $\iota_{a,a+1}(\wmax(n,m))$ gives the row lengths of the box diagonal diagram $P_{n+m,(n+m)a-m+1}$ (and for $m=0$, $\iota_{a,a+1}(1^n) = (a+1)^n$ is the unique element of $\Rposet((a+1)^n a^0)$).
+
+Our main theorems establish that $[\iota_{a,a'}(\wmax(n,m))]$ is the unique greatest element of $\Rposet((a')^n a^m)$ (so $r_{\iota_{a,a'}(\wmax(n,m))} \ge_s r_\beta$ for \emph{every} $\beta \in \Rposet((a')^n a^m)$), uniformly for all integers $a' > a \ge 1$:
+
+\begin{theorem}\label{thm:divisible-m}
+For all integers $a' > a \ge 1$, $n \ge 0$, and $d \ge 0$, with $m = d(n+1)$ (and $n, m$ not both zero), the class $[\iota_{a,a'}(\wmax(n,m))]$ is the unique greatest element of $\Rposet((a')^n a^m)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:divisible-n}
+For all integers $a' > a \ge 1$, $m \ge 2$, and $q \ge 0$, with $n = q(m-1)$, the class $[\iota_{a,a'}(\wmax(n,m))]$ is the unique greatest element of $\Rposet((a')^n a^m)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:small-n}
+For all integers $a' > a \ge 1$, $n \in \{0,1,2,3\}$, and $m \ge 0$ (not both zero), the class $[\iota_{a,a'}(\wmax(n,m))]$ is the unique greatest element of $\Rposet((a')^n a^m)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:small-m}
+For all integers $a' > a \ge 1$, $m \in \{0,1,2,3,4,5\}$, and $n \ge 0$ (not both zero), the class $[\iota_{a,a'}(\wmax(n,m))]$ is the unique greatest element of $\Rposet((a')^n a^m)$.
+\end{theorem}
+
+Specializing to $a' = a+1$ confirms Conjecture~12 of~\cite{TvW2018} unconditionally for all equitable ribbons in these four infinite families, with uniqueness up to reversal (Corollary~\ref{cor:uniq}). Note that for $a' > a+1$, $\iota_{a,a'}(\wmax(n,m))$ is no longer a box diagonal diagram $P_{R,S}$ (since box diagonal diagrams have row lengths differing by at most $1$ by~\cite[Corollary~15]{TvW2018}), so Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} extend the equitable-ribbon statement to arbitrary two-part alphabets $\{a, a'\}$.
+
+Our proofs of Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} are purely analytical given~\cite[Theorem~4.1]{BTVW2006} and~\cite[Definition~9, Theorem~33]{TvW2018}. Separately, we report a finite computational study locating the exact threshold where adjacent binary cell-transfer alone ceases to reach $\wmax(n,m)$:
+
+\begin{proposition}[Finite Exact-Integer Census]\label{prop:census}
+Let $G_{n,m}$ be the directed graph on reversal classes of binary words with $n$ ones and $m$ zeros whose edges are induced by valid adjacent binary cell-transfers $\delta 1 0 \gamma \to \delta 0 1 \gamma$ (Definition~\ref{def:ct}). Among all $112$ parameter pairs $(n,m)$ with $n,m \ge 1$ and $4 \le n+m \le 16$ covering all pairs with $n+m \le 14$ and all pairs with $\min(n,m) \le 6$ for $n+m \in \{15,16\}$ ($41{,}628$ reversal classes in total), $G_{n,m}$ has $[\wmax(n,m)]$ as its unique sink in $111$ cases. The sole exception in this domain is $(n,m) = (6,8)$ ($R=14$, $1{,}519$ reversal classes), whose sinks are $[\wmax(6,8)]$ together with
+\[
+  s_1 = 01010011001010 \qquad\text{and}\qquad s_3 = 00101100110100.
+\]
+For $(a,a') = (1,2)$ ($N = 20$), exact integer Pieri expansion confirms that both $r_{\iota_{1,2}(\wmax(6,8))} - r_{\iota_{1,2}(s_1)}$ and $r_{\iota_{1,2}(\wmax(6,8))} - r_{\iota_{1,2}(s_3)}$ are strictly Schur-positive.
+\end{proposition}
+
+Proposition~\ref{prop:census} is a finite exact-integer computational result (see Appendix~A), not used in the proofs of Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m}. Its Schur-positivity check for $(6,8)$ certifies specifically $(a,a') = (1,2)$; general $(a,a')$ for $(6,8)$ is not computed here.
+
+\section{Binary Reduction, Endpoint Normalization, and Box Diagonal Words}
+
+\subsection{Binary cell-transfer relation}
+For any binary word $u = u_1 \dots u_\ell \in \{0,1\}^\ell$ and any $0 \le r \le \ell$, let
+\[
+  c_r(u) = \sum_{j=1}^r u_j, \qquad z_r(u) = r - c_r(u) = \sum_{j=1}^r (1 - u_j)
+\]
+denote the number of $1$'s and $0$'s, respectively, in the first $r$ letters of $u$ (with $c_0(u) = z_0(u) = 0$). Write $u^\rev = u_\ell \dots u_1$ for the reversal of $u$, and $\ell(u) = \ell$ for its length.
+
+\begin{definition}\label{def:ct}
+Let $\delta, \gamma \in \{0,1\}^*$ be binary words. An adjacent swap $\delta 1 0 \gamma \to \delta 0 1 \gamma$ is a \emph{valid binary cell-transfer} if one of the following holds:
+\begin{enumerate}
+  \item $\ell(\gamma) \ge \ell(\delta) \ge 0$ and $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \ell(\delta)$; or
+  \item $0 < \ell(\gamma) < \ell(\delta)$, $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \ell(\gamma)-1$, and $c_{\ell(\gamma)}(\delta^\rev) > c_{\ell(\gamma)}(\gamma)$.
+\end{enumerate}
+Notice that for every $r$, $c_r(\delta^\rev) \ge c_r(\gamma) \iff z_r(\delta^\rev) \le z_r(\gamma)$ and $c_r(\delta^\rev) > c_r(\gamma) \iff z_r(\delta^\rev) < z_r(\gamma)$. Let $\prect$ be the reflexive-transitive closure on $\{0,1\}^{n+m}$ generated by valid binary cell-transfers and reversals $u \leftrightarrow u^\rev$.
+\end{definition}
+
+\begin{lemma}[Binary Reduction]\label{lem:bin-red}
+Let $a' > a \ge 1$ be integers, and let $u, v \in \{0,1\}^{n+m}$. If $u \prect v$, then $r_{\iota_{a,a'}(v)} \ge_s r_{\iota_{a,a'}(u)}$.
+\end{lemma}
+
+\begin{proof}
+By transitivity of $\ge_s$ and the reversal identity $r_{\alpha} = r_{\alpha^\rev}$ from~\cite[Theorem~4.1]{BTVW2006}, it suffices to check a single valid binary cell-transfer $u = \delta 1 0 \gamma \to \delta 0 1 \gamma = v$. Write $\tilde{\delta} = \iota_{a,a'}(\delta)$ and $\tilde{\gamma} = \iota_{a,a'}(\gamma)$. For every $1 \le r \le \min(\ell(\delta), \ell(\gamma))$,
+\[
+  \sum_{j=1}^r \tilde{\delta}^\rev_j - \sum_{j=1}^r \tilde{\gamma}_j
+  = \sum_{j=1}^r \bigl(a + (a'-a)\delta^\rev_j\bigr) - \sum_{j=1}^r \bigl(a + (a'-a)\gamma_j\bigr)
+  = (a'-a)\bigl(c_r(\delta^\rev) - c_r(\gamma)\bigr).
+\]
+Since $a' - a > 0$, this difference is nonnegative if and only if $c_r(\delta^\rev) \ge c_r(\gamma)$, and strictly positive if and only if $c_r(\delta^\rev) > c_r(\gamma)$. Thus Definition~\ref{def:ct}(1) and~(2) match exactly hypotheses~(1) and~(2) of~\cite[Theorem~33]{TvW2018}, yielding $r_{\tilde{\delta} a a' \tilde{\gamma}} \ge_s r_{\tilde{\delta} a' a \tilde{\gamma}}$.
+\end{proof}
+
+\begin{remark}[Strictness in Definition~\ref{def:ct}(2)]
+The strict inequality $c_{\ell(\gamma)}(\delta^\rev) > c_{\ell(\gamma)}(\gamma)$ in condition~(2) of Definition~\ref{def:ct} is essential and cannot be weakened to $\ge$ (matching~\cite[Theorem~33]{TvW2018}).
+\end{remark}
+
+\begin{corollary}[Uniqueness]\label{cor:uniq}
+If $w_0 \in \{0,1\}^{n+m}$ satisfies $w \prect w_0$ for every $w \in \{0,1\}^{n+m}$ having $n$ ones and $m$ zeros, then for all integers $a' > a \ge 1$, the Schur-equivalence class $[\iota_{a,a'}(w_0)]$ is the unique greatest element of $\Rposet((a')^n a^m)$. Moreover, if $1 \le a < a' < 2a$, or if $(a,a') = (1,2)$, then this equivalence class consists solely of $\{\iota_{a,a'}(w_0), \iota_{a,a'}(w_0)^\rev\}$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:bin-red}, $r_{\iota_{a,a'}(w_0)} \ge_s r_\beta$ for all $\beta \in \Rposet((a')^n a^m)$. Since $\ge_s$ is a partial order on Schur-equivalence classes, antisymmetry implies that $[\iota_{a,a'}(w_0)]$ is the unique greatest (and unique maximal) element of $\Rposet((a')^n a^m)$.
+
+For the second claim, the case $(a,a') = (1,2)$ (and in fact all equitable ribbons $a' = a+1, a \ge 1$) is~\cite[Corollary~8]{TvW2018}. For any integers $a, a'$ with $1 \le a < a' < 2a$ (which forces $a \ge 2$), suppose for contradiction that a composition $\alpha$ with parts in $\{a,a'\}$ satisfies $r_\alpha = r_\beta$ for some $\beta \notin \{\alpha, \alpha^\rev\}$. By~\cite[Theorem~4.1]{BTVW2006}, $\alpha$ decomposes via composition as $\alpha = \mu \circ \nu$ with $\mu$ and $\nu$ both nonsymmetric. In particular $\ell(\nu) \ge 2$ (a length-$1$ composition is symmetric) and $\mu$ is not all $1$'s (since $1^k$ is symmetric), so $\alpha$ is built from copies of $\nu$ via concatenation and near-concatenation with at least one near-concatenation. The first and last parts of $\alpha$ equal $\nu_1$ and $\nu_{\ell(\nu)}$, respectively, so $\nu_1, \nu_{\ell(\nu)} \in \{a, a'\}$. Meanwhile, any near-concatenation creates a part equal to $\nu_1 + \nu_{\ell(\nu)} \ge 2a > a'$, contradicting the assumption that every part of $\alpha$ lies in $\{a, a'\}$.
+\end{proof}
+
+\begin{remark}[Sharpness of $a' < 2a$]
+The threshold $a' < 2a$ for $a \ge 2$ is sharp for general compositions in $\{a,a'\}^*$: for $(a,a') = (2,4)$, taking the nonsymmetric compositions $\mu = (1,2)$ and $\nu = (2,4,2,2)$ produces $\mu \circ \nu = (2,4,2,2,2,4,2,4,4,2,2)$ and $\mu^\rev \circ \nu = (2,4,2,4,4,2,2,2,4,2,2)$, which are distinct non-reversal compositions in $\{2,4\}^{11}$ with equal ribbon Schur functions by~\cite[Theorem~4.1]{BTVW2006}.
+\end{remark}
+
+\subsection{Endpoint normalization}
+
+\begin{lemma}[Endpoint Normalization]\label{lem:endpoint}
+Let $m \ge 2$ and $n \ge 0$. For every binary word $w \in \{0,1\}^{n+m}$ with $n$ ones and $m$ zeros, there exists a binary word $w''$ with the same letter counts that begins and ends with $0$ and satisfies $w \prect w''$.
+\end{lemma}
+
+\begin{proof}
+We first show that any word $u$ with at least $2$ zeros satisfies $u \prect u'$ for some word $u'$ beginning with $0$. If $u$ already begins with $0$, take $u' = u$. Otherwise, let the leftmost $0$ appear at position $k+1$ ($k \ge 1$), so $u = 1^k 0 \gamma$. Writing $u = \delta 1 0 \gamma$ with $\delta = 1^{k-1}$, we have $\delta^\rev = 1^{k-1}$, so $c_r(\delta^\rev) = r \ge c_r(\gamma)$ for all $1 \le r \le \min(k-1, \ell(\gamma))$.
+\begin{itemize}
+  \item If $\ell(\gamma) \ge k-1$, condition~(1) of Definition~\ref{def:ct} holds immediately.
+  \item If $\ell(\gamma) < k-1$, since $u$ contains at least $2$ zeros, $\gamma$ contains at least $1$ zero. Hence $\ell(\gamma) \ge 1$ and $c_{\ell(\gamma)}(\gamma) \le \ell(\gamma) - 1 < \ell(\gamma) = c_{\ell(\gamma)}(\delta^\rev)$, so condition~(2) of Definition~\ref{def:ct} holds strictly.
+\end{itemize}
+Thus $u \prect 1^{k-1} 0 1 \gamma$. Repeating this step $k$ times yields $u' = 0 1^k \gamma$ with $u \prect u'$.
+
+Now apply this to $w$ to obtain $w' = 0 v$ with $w \prect w'$. If $w'$ ends with $0$, take $w'' = w'$. Otherwise $(w')^\rev = v^\rev 0$ begins with $1$ and ends with $0$. Since $m \ge 2$, the word $v^\rev$ contains at least one $0$, so the leftmost $0$ in $(w')^\rev$ lies strictly before the final position. Moving that leftmost $0$ to the front as above leaves the final $0$ untouched, producing $w''$ beginning and ending with $0$ with $w \prect w' \leftrightarrow (w')^\rev \prect w''$.
+\end{proof}
+
+\subsection{Explicit profiles and gap vectors of \texorpdfstring{$\wmax(n,m)$}{wmax(n,m)}}
+
+For a binary word $w \in \{0,1\}^{n+m}$ with $n$ ones and $m$ zeros, define its \emph{profile} $p(w) = (p_0, p_1, \dots, p_n) \in \mathbb{N}^{n+1}$ (with $\sum_{j=0}^n p_j = m$) by the unique factorization
+\[
+  w = 0^{p_0} 1 0^{p_1} 1 \cdots 1 0^{p_n}.
+\]
+When $m \ge 2$ and $w$ begins and ends with $0$, define its \emph{gap vector} $x(w) = (x_0, x_1, \dots, x_{m-2}) \in \mathbb{N}^{m-1}$ (with $\sum_{j=0}^{m-2} x_j = n$) by the unique factorization
+\[
+  w = 0 1^{x_0} 0 1^{x_1} 0 \cdots 0 1^{x_{m-2}} 0.
+\]
+Here $\mathbb{N} = \{0,1,2,\dots\}$. Reversal acts on these vectors by $p(w^\rev) = (p_n, \dots, p_0)$ and $x(w^\rev) = (x_{m-2}, \dots, x_0)$.
+
+\begin{proposition}[Box Diagonal Identification]\label{prop:boxdiag}
+Let $n, m \ge 0$ be not both zero, and let $R = n+m$.
+\begin{enumerate}
+  \item For $m \ge 1$ and $a \ge 1$, the composition $\iota_{a,a+1}(\wmax(n,m))$ gives the row lengths of the box diagonal diagram $P_{R, Ra-m+1}$ (up to reversing row order). Moreover, $\wmax(n,m)$ has exactly $n$ ones and $m$ zeros, and its $R$-th letter is $0$.
+  \item If $m = d(n+1)$ with $d \ge 1$, then $p(\wmax(n,m)) = (d, d, \dots, d) \in \mathbb{N}^{n+1}$.
+  \item If $m \ge 2$ and $n = q(m-1)$ with $q \ge 0$, then $x(\wmax(n,m)) = (q, q, \dots, q) \in \mathbb{N}^{m-1}$.
+  \item For $n = 2$ and $m = 3d + r$ ($d \ge 0$, $r \in \{0,1,2\}$, $m \ge 1$), the profile $p(\wmax(2,m))$ is $(d,d,d)$, $(d,d,d+1)$, or $(d+1,d,d+1)$ for $r=0,1,2$, respectively. For $n = 3$ and $m = 4d + r$ ($d \ge 0$, $r \in \{0,1,2,3\}$, $m \ge 1$), the profile $p(\wmax(3,m))$ is $(d,d,d,d)$, $(d,d,d,d+1)$, $(d+1,d,d,d+1)$, or $(d+1,d,d+1,d+1)$ for $r=0,1,2,3$, respectively.
+  \item For $m \ge 2$ and $n = q(m-1) + r$ ($q \ge 0$, $0 \le r \le m-2$), the gap vector $x(\wmax(n,m))$ is given by:
+  \begin{itemize}
+    \item $m=2$: $(n)$;
+    \item $m=3$: $(\lceil n/2 \rceil, \lfloor n/2 \rfloor)$;
+    \item $m=4$: $(q,q,q)$, $(q,q+1,q)$, $(q+1,q+1,q)$ for $r=0,1,2$;
+    \item $m=5$: $(q,q,q,q)$, $(q,q+1,q,q)$, $(q,q+1,q+1,q)$, $(q+1,q+1,q+1,q)$ for $r=0,1,2,3$.
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Set $S = Ra - m + 1 = R(a-1) + (n+1) \ge 1$. Following~\cite[Definition~9]{TvW2018}, draw an $R \times S$ grid with cells $(x,i)$ ($1 \le x \le S$, $1 \le i \le R$) occupying $[x-1,x] \times [i-1,i]$, and consider the line $L : y = \frac{R}{S}x$. A cell $(x,i)$ has its interior or top-left corner $(x-1,i)$ intercepted by $L$ if and only if $(i-1)\frac{S}{R} < x$ and $x - 1 \le i\frac{S}{R}$. Since $x$ is an integer, the first inequality is equivalent to $x \ge \lfloor (i-1)\frac{S}{R} \rfloor + 1$, and the second is equivalent to $x \le \lfloor i\frac{S}{R} \rfloor + 1$ (subject to $x \le S$).
+\begin{itemize}
+  \item For $i = R$, since $\frac{S}{R} = a - \frac{m-1}{R} = (a-1) + \frac{n+1}{R}$ and $0 < \frac{n+1}{R} \le 1$, we have $\lfloor (R-1)\frac{S}{R} \rfloor = \lfloor S - \frac{S}{R} \rfloor = S - \lceil \frac{S}{R} \rceil = S - a$, so the $R$-th row contains columns $S-a+1, \dots, S$ and has length $a$.
+  \item For $1 \le i \le R-1$, we have $\lfloor i\frac{S}{R} \rfloor + 1 \le S$ (since $i\frac{S}{R} \le S - \frac{S}{R} < S$, and in fact $\lfloor i\frac{S}{R} \rfloor \le S - 1$), so the $i$-th row has length
+  \[
+    1 + \left\lfloor \frac{iS}{R} \right\rfloor - \left\lfloor \frac{(i-1)S}{R} \right\rfloor
+    = a + \left\lfloor \frac{i(n+1)}{R} \right\rfloor - \left\lfloor \frac{(i-1)(n+1)}{R} \right\rfloor.
+  \]
+\end{itemize}
+(When $S \ge R$, this also agrees directly with~\cite[Lemma~14(1)]{TvW2018}.) Since $0 < \frac{n+1}{R} \le 1$, the difference $\lfloor \frac{i(n+1)}{R} \rfloor - \lfloor \frac{(i-1)(n+1)}{R} \rfloor$ lies in $\{0,1\}$, and equals $1$ if and only if there exists $t \in \mathbb{Z}$ with $\frac{(i-1)(n+1)}{R} < t \le \frac{i(n+1)}{R}$, equivalently $i = \lceil tR/(n+1) \rceil$. Because $\frac{R}{n+1} = 1 + \frac{m-1}{n+1} \ge 1$ for $m \ge 1$, the integers $i_t = \lceil tR/(n+1) \rceil$ for $t = 1, \dots, n$ are strictly increasing and satisfy $1 \le i_1 < \dots < i_n \le R-1$ (as $nR/(n+1) = R - R/(n+1) \le R-1$), while $t \le 0$ gives $\le 0$ and $t \ge n+1$ gives $\ge R$. Thus $\wmax(n,m)$ has exactly $n$ ones (at $i_1, \dots, i_n$) and $m$ zeros (including position $R$), and $\iota_{a,a+1}(\wmax(n,m))$ gives the exact row lengths of $P_{R, Ra-m+1}$.
+
+(2) When $m = d(n+1)$ with $d \ge 1$, we have $R = (n+1)(d+1) - 1$, so for $1 \le t \le n$,
+\[
+  i_t = \left\lceil t(d+1) - \frac{t}{n+1} \right\rceil = t(d+1),
+\]
+since $0 < \frac{t}{n+1} < 1$. Hence $p_0 = i_1 - 1 = d$, $p_j = i_{j+1} - i_j - 1 = d$ for $1 \le j \le n-1$, and $p_n = R - i_n = d$.
+
+(4) Write $m = d(n+1) + r$ with $1 \le r \le n$. Then $R = (n+1)(d+1) + (r-1)$, so for $1 \le t \le n$,
+\[
+  i_t = t(d+1) + \left\lceil \frac{t(r-1)}{n+1} \right\rceil.
+\]
+For $n=2$: $r=1$ gives $(i_1,i_2)=(d+1,2d+2)$, $R=3d+3$, so $p=(d,d,d+1)$; $r=2$ gives $(i_1,i_2)=(d+2,2d+3)$, $R=3d+4$, so $p=(d+1,d,d+1)$.
+For $n=3$: $r=1$ gives $(i_1,i_2,i_3)=(d+1,2d+2,3d+3)$, $R=4d+4$, so $p=(d,d,d,d+1)$; $r=2$ gives $(d+2,2d+3,3d+4)$, $R=4d+5$, so $p=(d+1,d,d,d+1)$; $r=3$ gives $(d+2,2d+3,3d+5)$, $R=4d+6$, so $p=(d+1,d,d+1,d+1)$. Together with (2) for $r=0$, this yields (4).
+
+(3) and (5) For any $m \ge 2$ and $n=0$, $\wmax(0,m) = 0^m$ has gap vector $(0,\dots,0)$. For $n \ge 1$, since $R = n+m$, we have for $1 \le t \le n$:
+\[
+  i_t = \left\lceil t + \frac{t(m-1)}{n+1} \right\rceil = t + \left\lceil \frac{t(m-1)}{n+1} \right\rceil.
+\]
+Because $i_1 < \dots < i_n$, there are exactly $t-1$ ones strictly before $i_t$, so the number of $0$'s strictly before $i_t$ is precisely $i_t - t = \lceil \frac{t(m-1)}{n+1} \rceil \in \{1, \dots, m-1\}$. In particular $i_1 \ge 2$, so $\wmax(n,m)$ begins and ends with $0$. Letting $c_j = \lfloor j(n+1)/(m-1) \rfloor$ for $0 \le j \le m-2$ and $c_{m-1} = n$, the gap entry $x_j$ equals the number of $t \in \{1,\dots,n\}$ with $j < t(m-1)/(n+1) \le j+1$, which is
+\[
+  x_j = c_{j+1} - c_j \qquad (0 \le j \le m-2).
+\]
+Writing $n = q(m-1) + r$ with $0 \le r \le m-2$, we have $c_j = jq + \lfloor j(r+1)/(m-1) \rfloor$ for $0 \le j \le m-2$ and $c_{m-1} = (m-1)q + r$.
+When $r = 0$, $\lfloor j/(m-1) \rfloor = 0$ for all $0 \le j \le m-2$, so $c_j = jq$ for all $0 \le j \le m-1$, giving $x = (q, q, \dots, q)$ and proving~(3).
+Evaluating $(c_0, \dots, c_{m-1})$ for $m \in \{2,3,4,5\}$ and each $r \in \{0, \dots, m-2\}$ gives:
+\begin{itemize}
+  \item $m=2$: $(c_0,c_1) = (0,n)$, so $x=(n)$.
+  \item $m=3$: $r=0 \implies (0,q,2q)$, $x=(q,q)$; $r=1 \implies (0,q+1,2q+1)$, $x=(q+1,q)$.
+  \item $m=4$: $r=0 \implies (0,q,2q,3q)$, $x=(q,q,q)$; $r=1 \implies (0,q,2q+1,3q+1)$, $x=(q,q+1,q)$; $r=2 \implies (0,q+1,2q+2,3q+2)$, $x=(q+1,q+1,q)$.
+  \item $m=5$: $r=0 \implies (0,q,2q,3q,4q)$, $x=(q,q,q,q)$; $r=1 \implies (0,q,2q+1,3q+1,4q+1)$, $x=(q,q+1,q,q)$; $r=2 \implies (0,q,2q+1,3q+2,4q+2)$, $x=(q,q+1,q+1,q)$; $r=3 \implies (0,q+1,2q+2,3q+3,4q+3)$, $x=(q+1,q+1,q+1,q)$.
+\end{itemize}
+This completes the proof.
+\end{proof}
+
+\section{Infinite Families: Proofs of Theorems~\texorpdfstring{\ref{thm:divisible-m}}{1} and~\texorpdfstring{\ref{thm:divisible-n}}{2}}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:divisible-m}}{1} (\texorpdfstring{$m = d(n+1)$}{m = d(n+1)})}
+
+If $d=0$, then $m=0$ and $\Rposet((a')^n a^0)$ has the unique element $(a')^n = \iota_{a,a'}(\wmax(n,0))$. If $n=0$, then $m=d \ge 1$ and $\Rposet((a')^0 a^d)$ has the unique element $a^d = \iota_{a,a'}(\wmax(0,d))$. Assume now that $n \ge 1$ and $d \ge 1$.
+
+Let $w \in \{0,1\}^{n+m}$ have profile $p = (p_0, \dots, p_n)$ with $\sum_{j=0}^n p_j = d(n+1)$. Define prefix sums
+\[
+  S_0 = 0, \qquad S_k = \sum_{j=0}^{k-1} (p_j - d) \quad (1 \le k \le n+1),
+\]
+so that $S_{n+1} = 0$, and define the $L^1$ potential
+\[
+  \Psi(p) = \sum_{k=1}^n |S_k| \in \mathbb{N}.
+\]
+Clearly $\Psi(p) = 0$ if and only if $S_k = 0$ for all $1 \le k \le n$, which holds if and only if $p = (d, d, \dots, d) = p(\wmax(n,m))$ (Proposition~\ref{prop:boxdiag}(2)). By Corollary~\ref{cor:uniq} and induction on $\Psi(p)$, it suffices to show that whenever $\Psi(p) > 0$, there exists a binary word $w'$ with $w \prect w'$ and $\Psi(p(w')) = \Psi(p) - 1$.
+
+Note that reversal replaces $p$ by $p^\rev = (p_n, \dots, p_0)$, whose prefix sums satisfy
+\[
+  S_k(p^\rev) = \sum_{j=0}^{k-1} (p_{n-j} - d) = \sum_{r=n+1-k}^n (p_r - d) = S_{n+1} - S_{n+1-k} = -S_{n+1-k}.
+\]
+In particular $\Psi(p^\rev) = \Psi(p)$. Since $\Psi(p) > 0$, at least one $S_k$ ($1 \le k \le n$) is nonzero; replacing $w$ by $w^\rev$ if necessary, we may assume $\min_{1 \le k \le n} S_k \le -1$.
+
+Let $i \in \{1, \dots, n\}$ be the \emph{leftmost} index attaining this minimum:
+\begin{equation}\label{eq:thm1-leftmost}
+  S_i \le -1, \qquad S_k > S_i \;\; (0 \le k < i), \qquad S_k \ge S_i \;\; (i \le k \le n+1).
+\end{equation}
+(For $k=0$ and $k=n+1$ this follows from $S_0 = S_{n+1} = 0 > -1 \ge S_i$.)
+
+Since $p_i = d + S_{i+1} - S_i \ge d \ge 1$, the $i$-th occurrence of $1$ in $w$ is immediately followed by a $0$. Write $w = \delta 1 0 \gamma$, where
+\[
+  \delta = 0^{p_0} 1 0^{p_1} \cdots 1 0^{p_{i-1}}, \qquad
+  \gamma = 0^{p_i - 1} 1 0^{p_{i+1}} \cdots 1 0^{p_n}.
+\]
+Then $\delta^\rev = 0^{p_{i-1}} 1 \cdots 1 0^{p_0}$ contains $i-1$ ones, $\gamma$ contains $n-i$ ones, and their lengths are
+\[
+  \ell(\delta) = \sum_{j=0}^{i-1} p_j + (i-1) = i(d+1) + S_i - 1, \qquad
+  \ell(\gamma) = \sum_{j=i}^{n} p_j - 1 + (n-i) = (n+1-i)(d+1) - S_i - 1.
+\]
+Note $\ell(\gamma) \ge (d+1) + 1 - 1 = d+1 \ge 2 > 0$.
+
+For $1 \le t \le i-1$, let $a_t$ be the position of the $t$-th $1$ in $\delta^\rev$; for $1 \le t \le n-i$, let $b_t$ be the position of the $t$-th $1$ in $\gamma$. Explicitly,
+\[
+  a_t = t + \sum_{j=i-t}^{i-1} p_j = t(d+1) + (S_i - S_{i-t}), \qquad
+  b_t = t + \sum_{j=i}^{i+t-1} p_j - 1 = t(d+1) + (S_{i+t} - S_i) - 1.
+\]
+For every $1 \le t \le \min(i-1, n-i)$,~\eqref{eq:thm1-leftmost} gives $S_{i-t} - S_i \ge 1$ and $S_{i+t} - S_i \ge 0$, hence
+\begin{equation}\label{eq:thm1-bat}
+  b_t - a_t = (S_{i+t} - S_i) + (S_{i-t} - S_i) - 1 \ge 0 + 1 - 1 = 0.
+\end{equation}
+Thus $c_r(\delta^\rev) \ge c_r(\gamma)$ holds for all $r \ge 1$ such that $c_r(\gamma) \le \min(i-1, n-i)$. We now verify Definition~\ref{def:ct} by comparing $2i$ with $n+1$.
+
+\medskip
+\noindent\emph{Case 1: $2i \le n+1$.}
+Then $\ell(\gamma) - \ell(\delta) = (n+1-2i)(d+1) - 2S_i \ge 0 + 2 = 2 > 0$, so $\ell(\gamma) \ge \ell(\delta)$. Moreover $i-1 \le n-i$. If $2i = n+1$, then $n-i = i-1$, so $c_r(\gamma) \le i-1$ for all $r$, and~\eqref{eq:thm1-bat} directly gives $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \ell(\delta)$. If $2i \le n$, then $b_i$ exists and satisfies
+\[
+  b_i - \ell(\delta) = \bigl(i(d+1) + S_{2i} - S_i - 1\bigr) - \bigl(i(d+1) + S_i - 1\bigr) = (S_{2i} - S_i) + (-S_i) \ge 0 + 1 = 1.
+\]
+Hence $b_i > \ell(\delta)$, so $c_r(\gamma) \le i-1$ for every $1 \le r \le \ell(\delta)$, and~\eqref{eq:thm1-bat} again gives $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \ell(\delta)$. (When $i=1$ and $p_0=0$, $\ell(\delta)=0$ and Definition~\ref{def:ct}(1) holds vacuously.)
+
+\medskip
+\noindent\emph{Case 2: $2i > n+1$.}
+Here $n-i < i-1$, so $c_r(\gamma) \le n-i$ for all $r$, and~\eqref{eq:thm1-bat} gives $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \min(\ell(\delta), \ell(\gamma))$. If $\ell(\gamma) \ge \ell(\delta)$, Definition~\ref{def:ct}(1) holds. If $\ell(\gamma) < \ell(\delta)$, we need only verify strictness at $r = \ell(\gamma)$. Since $2i \ge n+2$, we have $n-i+1 \le i-1$, so $a_{n-i+1}$ exists. Putting $u = 2i - (n+1)$, we have $1 \le u \le i-1$, so $S_u > S_i$ by~\eqref{eq:thm1-leftmost}. Computing,
+\begin{align*}
+  \ell(\gamma) - a_{n-i+1}
+  &= \bigl((n+1-i)(d+1) - S_i - 1\bigr) - \bigl((n+1-i)(d+1) + S_i - S_u\bigr) \\
+  &= (S_u - S_i) + (-S_i) - 1 \ge 1 + 1 - 1 = 1.
+\end{align*}
+Thus $a_{n-i+1} < \ell(\gamma)$, giving $c_{\ell(\gamma)}(\delta^\rev) \ge n-i+1 > n-i = c_{\ell(\gamma)}(\gamma)$. Therefore Definition~\ref{def:ct}(2) holds strictly.
+
+\medskip
+In both cases $\delta 1 0 \gamma \to \delta 0 1 \gamma$ is a valid binary cell-transfer. It replaces $(p_{i-1}, p_i)$ by $(p_{i-1}+1, p_i-1)$, leaving all $S_k$ unchanged for $k \ne i$ and replacing $S_i$ by $S_i + 1$. Since $S_i \le -1$, we have $|S_i + 1| = |S_i| - 1$, so $\Psi$ decreases by exactly $1$. By induction on $\Psi(p)$ and Proposition~\ref{prop:boxdiag}(2), $w \prect \wmax(n,m)$ for all $w$, proving Theorem~\ref{thm:divisible-m}. \qed
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:divisible-n}}{2} (\texorpdfstring{$n = q(m-1)$}{n = q(m-1)})}
+
+If $q=0$, then $n=0$ and $\Rposet((a')^0 a^m)$ has the unique element $a^m = \iota_{a,a'}(\wmax(0,m))$. If $m=2$, then Lemma~\ref{lem:endpoint} gives $w \prect 0 1^n 0 = \wmax(n,2)$ for every $w \in \{0,1\}^{n+2}$ with $n$ ones and $2$ zeros. Assume now that $m \ge 3$ and $q \ge 1$.
+
+By Lemma~\ref{lem:endpoint}, every $w \in \{0,1\}^{n+m}$ satisfies $w \prect w'$ for some $w'$ beginning and ending with $0$, with gap vector $x = (x_0, \dots, x_{m-2})$ satisfying $\sum_{j=0}^{m-2} x_j = q(m-1)$. Define prefix sums
+\[
+  U_0 = 0, \qquad U_k = \sum_{j=0}^{k-1} (x_j - q) \quad (1 \le k \le m-1),
+\]
+so $U_{m-1} = 0$, and define $\Psi(x) = \sum_{k=1}^{m-2} |U_k| \in \mathbb{N}$. We have $\Psi(x) = 0$ if and only if $x = (q, \dots, q) = x(\wmax(n,m))$ (Proposition~\ref{prop:boxdiag}(3)). Reversal replaces $x$ by $x^\rev = (x_{m-2}, \dots, x_0)$, sending $U_k \mapsto -U_{m-1-k}$ and preserving $\Psi$.
+
+Suppose $\Psi(x) > 0$. Replacing $w'$ by $(w')^\rev$ if necessary, assume $\max_{1 \le k \le m-2} U_k \ge 1$, and let $i \in \{1, \dots, m-2\}$ be the \emph{leftmost} index attaining this maximum:
+\begin{equation}\label{eq:thm2-leftmost}
+  U_i \ge 1, \qquad U_k < U_i \;\; (0 \le k < i), \qquad U_k \le U_i \;\; (i \le k \le m-1).
+\end{equation}
+Then $x_{i-1} = q + U_i - U_{i-1} \ge q + 1 \ge 2$, so we may transfer the last $1$ of the block $1^{x_{i-1}}$ past the $(i+1)$-st zero: write $w' = \delta 1 0 \gamma$ with
+\[
+  \delta = 0 1^{x_0} 0 \cdots 0 1^{x_{i-1}-1}, \qquad
+  \gamma = 1^{x_i} 0 1^{x_{i+1}} \cdots 0 1^{x_{m-2}} 0.
+\]
+Here $\delta^\rev = 1^{x_{i-1}-1} 0 1^{x_{i-2}} 0 \cdots 0 1^{x_0} 0$ contains $i$ zeros, $\gamma$ contains $m-1-i \ge 1$ zeros, and
+\[
+  \ell(\delta) = i(q+1) + U_i - 1, \qquad
+  \ell(\gamma) = (m-1-i)(q+1) - U_i \ge 1.
+\]
+(Note $\ell(\gamma) \ge 1$ because $\gamma$ terminates with a $0$.)
+
+For $1 \le t \le i$, let $\alpha_t$ be the position of the $t$-th $0$ in $\delta^\rev$; for $1 \le t \le m-1-i$, let $\beta_t$ be the position of the $t$-th $0$ in $\gamma$. Explicitly,
+\[
+  \alpha_t = t + \sum_{j=i-t}^{i-1} x_j - 1 = t(q+1) + (U_i - U_{i-t}) - 1, \qquad
+  \beta_t = t + \sum_{j=i}^{i+t-1} x_j = t(q+1) + (U_{i+t} - U_i).
+\]
+Notice $\alpha_i = \ell(\delta)$ and $\beta_{m-1-i} = \ell(\gamma)$. For every $1 \le t \le \min(i, m-1-i)$,~\eqref{eq:thm2-leftmost} gives $U_i - U_{i-t} \ge 1$ and $U_i - U_{i+t} \ge 0$, so
+\begin{equation}\label{eq:thm2-alphabeta}
+  \alpha_t - \beta_t = (U_i - U_{i-t}) + (U_i - U_{i+t}) - 1 \ge 1 + 0 - 1 = 0.
+\end{equation}
+Hence $z_r(\delta^\rev) \le z_r(\gamma)$ holds for every $r \ge 1$ such that $z_r(\delta^\rev) \le \min(i, m-1-i)$. We recall that $c_r(\delta^\rev) \ge c_r(\gamma) \iff z_r(\delta^\rev) \le z_r(\gamma)$ and similarly for strict inequality.
+
+\medskip
+\noindent\emph{Case 1: $2i \le m-1$.}
+Then $i \le m-1-i$, so $z_r(\delta^\rev) \le i = \min(i, m-1-i)$ for all $r$, and~\eqref{eq:thm2-alphabeta} gives $z_r(\delta^\rev) \le z_r(\gamma)$ for all $1 \le r \le \min(\ell(\delta), \ell(\gamma))$.
+If $\ell(\gamma) \ge \ell(\delta)$, Definition~\ref{def:ct}(1) holds.
+If $\ell(\gamma) < \ell(\delta)$, we verify strictness at $r = \ell(\gamma)$:
+\begin{itemize}
+  \item If $2i < m-1$, then $z_{\ell(\gamma)}(\delta^\rev) \le i < m-1-i = z_{\ell(\gamma)}(\gamma)$.
+  \item If $2i = m-1$, then $\ell(\gamma) < \ell(\delta) = \alpha_i$, so the $i$-th zero of $\delta^\rev$ lies strictly past $\ell(\gamma)$; thus $z_{\ell(\gamma)}(\delta^\rev) \le i-1 < i = m-1-i = z_{\ell(\gamma)}(\gamma)$.
+\end{itemize}
+Hence Definition~\ref{def:ct}(2) holds strictly whenever $\ell(\gamma) < \ell(\delta)$.
+
+\medskip
+\noindent\emph{Case 2: $2i > m-1$.}
+Then $\ell(\delta) - \ell(\gamma) = (2i - (m-1))(q+1) + 2U_i - 1 \ge 2 > 0$, so $0 < \ell(\gamma) < \ell(\delta)$. Also $m-1-i < i$, so $\alpha_{m-1-i}$ exists (note $m-1-i \ge 1$ since $i \le m-2$). Setting $u = 2i - (m-1)$, we have $1 \le u \le i-1$, so $U_i - U_u \ge 1$ by~\eqref{eq:thm2-leftmost}. Computing,
+\begin{align*}
+  \alpha_{m-1-i} - \ell(\gamma)
+  &= \bigl((m-1-i)(q+1) + U_i - U_u - 1\bigr) - \bigl((m-1-i)(q+1) - U_i\bigr) \\
+  &= (U_i - U_u) + U_i - 1 \ge 1 + 1 - 1 = 1.
+\end{align*}
+Thus $\alpha_{m-1-i} > \ell(\gamma)$, so $z_r(\delta^\rev) \le m-2-i < \min(i, m-1-i)$ for every $1 \le r \le \ell(\gamma)$. By~\eqref{eq:thm2-alphabeta}, $z_r(\delta^\rev) \le z_r(\gamma)$ for all $1 \le r \le \ell(\gamma)-1$, and at $r = \ell(\gamma)$ we have $z_{\ell(\gamma)}(\delta^\rev) \le m-2-i < m-1-i = z_{\ell(\gamma)}(\gamma)$. Therefore Definition~\ref{def:ct}(2) holds strictly.
+
+\medskip
+In both cases the transfer $\delta 1 0 \gamma \to \delta 0 1 \gamma$ is valid, preserves the leading and trailing $0$'s, replaces $(x_{i-1}, x_i)$ by $(x_{i-1}-1, x_i+1)$, leaves all $U_k$ unchanged for $k \ne i$, and replaces $U_i$ by $U_i - 1$. Since $U_i \ge 1$, $|U_i - 1| = |U_i| - 1$, so $\Psi$ decreases by exactly $1$. By induction on $\Psi(x)$ and Proposition~\ref{prop:boxdiag}(3), $w \prect \wmax(n,m)$ for all $w$, proving Theorem~\ref{thm:divisible-n}. \qed
+
+\section{Bounded-Parameter Families: Proofs of Theorems~\texorpdfstring{\ref{thm:small-n}}{3} and~\texorpdfstring{\ref{thm:small-m}}{4}}
+
+For both theorems we characterize the exact necessary and sufficient conditions for adjacent profile moves $M_i : (p_{i-1}, p_i) \mapsto (p_{i-1}+1, p_i-1)$ (moving the $i$-th $1$ right past a $0$) and adjacent gap moves $G_i : (x_{i-1}, x_i) \mapsto (x_{i-1}-1, x_i+1)$ (moving the last $1$ of the $(i-1)$-st block right past a $0$), then descend along reversal-invariant lexicographic potentials in $\mathbb{N}^2$ (which is well-founded).
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:small-n}}{3} (\texorpdfstring{$n \le 3$}{n <= 3})}
+
+\noindent\emph{Cases $n = 0$ and $n = 1$.}
+For $n=0$, $\Rposet((a')^0 a^m)$ has the single element $a^m$. For $n=1$ and $m \ge 0$, every word has the form $w = 0^{p_0} 1 0^{p_1}$ with $p_0 + p_1 = m$. Replacing $w$ by $w^\rev$ if necessary, assume $p_0 \le p_1$. If $p_1 \ge p_0 + 2$, moving the $1$ right via $M_1$ has $\delta = 0^{p_0}$, $\gamma = 0^{p_1-1}$, $\ell(\gamma) = p_1 - 1 > p_0 = \ell(\delta)$, and zero $1$'s in both $\delta^\rev$ and $\gamma$, so Definition~\ref{def:ct}(1) holds and $(p_0, p_1) \mapsto (p_0+1, p_1-1)$. Repeating terminates at $(\lfloor m/2 \rfloor, \lceil m/2 \rceil)$, which equals $p(\wmax(1,m))$ (for $m \ge 1$, $i_1 = \lceil (m+1)/2 \rceil$, giving $p_0 = i_1 - 1 = \lfloor m/2 \rfloor$ and $p_1 = (m+1) - i_1 = \lceil m/2 \rceil$; for $m=0$, $p=(0,0)$).
+
+\medskip
+\noindent\emph{Case $n = 2$.}
+If $m=0$, the unique word is $11$. Let $m \ge 1$, and write $p = (p_0, p_1, p_2)$ with $p_0 + p_1 + p_2 = m$. We claim the exact validity rules for $M_1$ and $M_2$ are:
+\begin{align*}
+  M_1 \text{ valid} &\iff p_0 < p_1, \\
+  M_2 \text{ valid} &\iff p_2 \ge p_1 + 2.
+\end{align*}
+Indeed, for $M_1$ (requiring $p_1 \ge 1$): $\delta^\rev = 0^{p_0}$ has no $1$'s, $\gamma = 0^{p_1-1} 1 0^{p_2}$ has one $1$ at position $p_1$, $\ell(\delta) = p_0$, and $\ell(\gamma) = p_1 + p_2$. Case~(2) of Definition~\ref{def:ct} can never hold because at $r = \ell(\gamma)$ we have $c_r(\delta^\rev) = 0 < 1 = c_r(\gamma)$. Case~(1) holds iff $p_0 \le p_1 + p_2$ and the single $1$ of $\gamma$ lies beyond $p_0$, i.e., $p_1 > p_0$ (which automatically implies $p_1 \ge 1$ and $p_0 \le p_1 + p_2$).
+For $M_2$ (requiring $p_2 \ge 1$): $\delta^\rev = 0^{p_1} 1 0^{p_0}$ has one $1$ at position $p_1 + 1$, $\gamma = 0^{p_2-1}$ has no $1$'s, $\ell(\delta) = p_0 + p_1 + 1$, and $\ell(\gamma) = p_2 - 1$. Case~(1) holds iff $p_2 - 1 \ge p_0 + p_1 + 1$ (which implies $p_2 \ge p_1 + 2$). Case~(2) holds iff $0 < p_2 - 1 < p_0 + p_1 + 1$ and $c_{p_2-1}(\delta^\rev) \ge 1$, i.e., $p_1 + 1 \le p_2 - 1$, equivalently $p_2 \ge p_1 + 2$ (which implies $p_2 \ge 2$, hence $\ell(\gamma) \ge 1$). Combining both cases yields $M_2$ valid iff $p_2 \ge p_1 + 2$.
+
+Define the reversal-invariant potential $\Phi_2(p) = (p_0^2 + p_1^2 + p_2^2,\, p_1) \in \mathbb{N}^2$ ordered lexicographically.
+\begin{itemize}
+  \item If $M_1$ applies ($p_0 < p_1$): for $p_1 \ge p_0 + 2$, $(p_0+1)^2 + (p_1-1)^2 = p_0^2 + p_1^2 - 2(p_1 - p_0 - 1) < p_0^2 + p_1^2$; for $p_1 = p_0 + 1$, $\sum p_j^2$ is unchanged and $p_1$ decreases by $1$.
+  \item If $M_2$ applies ($p_2 \ge p_1 + 2$): $(p_1+1)^2 + (p_2-1)^2 = p_1^2 + p_2^2 - 2(p_2 - p_1 - 1) < p_1^2 + p_2^2$.
+\end{itemize}
+Starting from any $p$, repeatedly apply $M_1$ or $M_2$ to $p$ or $p^\rev$ until no move applies to either. Since $\Phi_2(p^\rev) = \Phi_2(p)$ and every step strictly lowers $\Phi_2$, the process terminates at a profile $p$ satisfying $p_0 \ge p_1$, $p_2 \ge p_1$, $p_2 \le p_1 + 1$, and $p_0 \le p_1 + 1$. Thus $p_0, p_2 \in \{p_1, p_1+1\}$. Writing $d = p_1 \ge 0$, modulo reversal the only possibilities are $(d,d,d)$ ($m = 3d$), $(d,d,d+1)$ ($m = 3d+1$), and $(d+1,d,d+1)$ ($m = 3d+2$). By Proposition~\ref{prop:boxdiag}(4), each equals $p(\wmax(2,m))$ modulo reversal.
+
+\medskip
+\noindent\emph{Case $n = 3$.}
+If $m=0$, the unique word is $111$. Let $m \ge 1$, and write $p = (p_0, p_1, p_2, p_3)$ with $\sum_{j=0}^3 p_j = m$. We claim the exact validity rules for $M_1, M_2, M_3$ are:
+\begin{align*}
+  M_1 \text{ valid} &\iff p_0 < p_1, \\
+  M_2 \text{ valid} &\iff p_1 < p_2 \text{ and } p_0 + p_1 + 1 \le p_2 + p_3, \\
+  M_3 \text{ valid} &\iff p_3 \ge p_2 + 2.
+\end{align*}
+For $M_1$, $\delta^\rev = 0^{p_0}$ has no $1$'s and the first $1$ of $\gamma = 0^{p_1-1} 1 0^{p_2} 1 0^{p_3}$ lies at position $p_1$, so the exact same check as for $n=2$ gives $p_0 < p_1$. For $M_3$, the first $1$ of $\delta^\rev = 0^{p_2} 1 0^{p_1} 1 0^{p_0}$ lies at position $p_2 + 1$ and $\gamma = 0^{p_3-1}$ has no $1$'s, so the exact same check as $M_2$ for $n=2$ gives $p_3 \ge p_2 + 2$. For $M_2$ (requiring $p_2 \ge 1$), $\delta^\rev = 0^{p_1} 1 0^{p_0}$ has one $1$ at $p_1+1$ ($\ell(\delta) = p_0+p_1+1$) and $\gamma = 0^{p_2-1} 1 0^{p_3}$ has one $1$ at $p_2$ ($\ell(\gamma) = p_2+p_3$). Case~(2) of Definition~\ref{def:ct} is impossible since $c_{\ell(\gamma)}(\gamma) = 1 \ge c_{\ell(\gamma)}(\delta^\rev)$. Case~(1) holds iff $\ell(\gamma) \ge \ell(\delta)$ (i.e., $p_0 + p_1 + 1 \le p_2 + p_3$) and $p_1 + 1 \le p_2$ (i.e., $p_1 < p_2$, which implies $p_2 \ge 1$).
+
+Define the reversal-invariant potential $\Phi_3(p) = (\sum_{j=0}^3 p_j^2,\, p_1 + p_2) \in \mathbb{N}^2$ ordered lexicographically. As before, any valid $M_1$ (on $p$ or $p^\rev$) strictly drops $\Phi_3$ (either decreasing $\sum p_j^2$ when $p_1 \ge p_0 + 2$, or preserving $\sum p_j^2$ and reducing $p_1+p_2$ by $1$ when $p_1 = p_0 + 1$), any valid $M_3$ strictly drops $\sum p_j^2$, and any valid $M_2$ with $p_2 \ge p_1 + 2$ strictly drops $\sum p_j^2$.
+
+Suppose $p$ admits none of those single-step $\Phi_3$-decreasing moves (from either $p$ or $p^\rev$). Replacing $p$ by $p^\rev$ if necessary, assume $p_1 \le p_2$. The absence of $M_1$ and $M_3$ on both $p$ and $p^\rev$, and of $M_2$ with gap $\ge 2$, forces
+\[
+  p_0 \in \{p_1, p_1+1\}, \qquad p_3 \in \{p_2, p_2+1\}, \qquad p_2 \in \{p_1, p_1+1\}.
+\]
+Set $d = p_1 \ge 0$. If $p_2 = d + 1$ and $p_0 \ne p_3$, then since $p_0 \in \{d, d+1\}$ and $p_3 \in \{d+1, d+2\}$, we must have one of three profiles, each admitting an explicit valid multi-step sequence that strictly decreases $\Phi_3$ (all valid for every $d \ge 0$, including $d=0$):
+\begin{enumerate}
+  \item $(d, d, d+1, d+1) \xrightarrow{M_2} (d, d+1, d, d+1) \xrightarrow{M_1} (d+1, d, d, d+1)$: $\sum p_j^2$ is unchanged and $p_1 + p_2$ drops from $2d+1$ to $2d$. (Check: $M_2$ has $d < d+1$ and $2d+1 \le 2d+2$; $M_1$ has $d < d+1$.)
+  \item $(d, d, d+1, d+2) \xrightarrow{M_2} (d, d+1, d, d+2) \xrightarrow{M_1} (d+1, d, d, d+2) \xrightarrow{M_3} (d+1, d, d+1, d+1)$: $\sum p_j^2$ drops by $2$, from $4d^2+6d+5$ to $4d^2+6d+3$. (Check: $M_2$ has $d < d+1$ and $2d+1 \le 2d+3$; $M_1$ has $d < d+1$; $M_3$ has $d+2 \ge d+2$.)
+  \item $(d+1, d, d+1, d+2) \xrightarrow{M_2} (d+1, d+1, d, d+2) \xrightarrow{M_3} (d+1, d+1, d+1, d+1)$: $\sum p_j^2$ drops by $2$, from $4d^2+8d+6$ to $4d^2+8d+4$. (Check: $M_2$ has $d < d+1$ and $2d+2 \le 2d+3$; $M_3$ has $d+2 \ge d+2$.)
+\end{enumerate}
+When no such sequence applies, either $p_1 = p_2 = d$ or $(p_1, p_2) = (d, d+1)$ with $p_0 = p_3 = d+1$. Modulo reversal, the sole remaining profiles are $(d,d,d,d)$ ($m = 4d$), $(d,d,d,d+1)$ ($m = 4d+1$), $(d+1,d,d,d+1)$ ($m = 4d+2$), and $(d+1,d,d+1,d+1)$ ($m = 4d+3$). By Proposition~\ref{prop:boxdiag}(4), each equals $p(\wmax(3,m))$ modulo reversal. By well-foundedness of $\Phi_3$, $w \prect \wmax(3,m)$ for every $w$, proving Theorem~\ref{thm:small-n}. \qed
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:small-m}}{4} (\texorpdfstring{$m \le 5$}{m <= 5})}
+
+\noindent\emph{Cases $m = 0, 1, 2$.}
+For $m=0$, the unique word is $1^n$. For $m=1$ and $n \ge 0$, every word has the form $1^j 0 1^{n-j}$ ($0 \le j \le n$). Replacing by reversal if needed, assume $j \le \lfloor n/2 \rfloor$. While $j \ge 1$, take $\delta = 1^{j-1}$ and $\gamma = 1^{n-j}$; since both consist solely of $1$'s and $\ell(\gamma) = n-j \ge j > j-1 = \ell(\delta)$, Definition~\ref{def:ct}(1) holds and moves $0$ left by one step. Repeating terminates at $0 1^n = \wmax(n,1)^\rev$ (for $m=1$, $i_t = \lceil t(n+1)/(n+1) \rceil = t$ gives $\wmax(n,1) = 1^n 0$). For $m=2$, Lemma~\ref{lem:endpoint} directly gives $w \prect 0 1^n 0 = \wmax(n,2)$.
+
+\medskip
+For $m \in \{3, 4, 5\}$ and $n \ge 0$, first apply Lemma~\ref{lem:endpoint} to reduce to words beginning and ending with $0$, with gap vector $x = (x_0, \dots, x_{m-2})$ satisfying $\sum_{j=0}^{m-2} x_j = n$. Recall $G_i : (x_{i-1}, x_i) \mapsto (x_{i-1}-1, x_i+1)$ (requiring $x_{i-1} \ge 1$) transfers the last $1$ of $1^{x_{i-1}}$ past the $(i+1)$-st zero.
+
+\medskip
+\noindent\emph{Case $m = 3$.}
+Write $x = (x_0, x_1)$. For $G_1$ ($x_0 \ge 1$), $\delta^\rev = 1^{x_0-1} 0$ has one $0$ at $x_0$ ($\ell(\delta) = x_0$) and $\gamma = 1^{x_1} 0$ has one $0$ at $x_1+1$ ($\ell(\gamma) = x_1+1 \ge 1$). We verify:
+\[
+  G_1 \text{ valid} \iff x_0 \ge x_1 + 1.
+\]
+Indeed, if $\ell(\gamma) \ge \ell(\delta)$ (i.e., $x_0 \le x_1 + 1$), then $z_r(\delta^\rev) \le z_r(\gamma)$ at $r = x_0$ requires $x_1 + 1 \le x_0$, so $x_0 = x_1 + 1$ (and then $z_r(\delta^\rev) = 0 = z_r(\gamma)$ for all $r < x_0$ and $1 \le 1$ at $r = x_0$). If $\ell(\gamma) < \ell(\delta)$ (i.e., $x_0 \ge x_1 + 2$), then $z_r(\delta^\rev) = 0 = z_r(\gamma)$ for $r \le x_1$ and $z_{x_1+1}(\delta^\rev) = 0 < 1 = z_{x_1+1}(\gamma)$, so Definition~\ref{def:ct}(2) holds strictly.
+
+Whenever $x_0 \ge x_1 + 2$, $G_1$ strictly reduces $x_0^2 + x_1^2$ by $2(x_0 - x_1 - 1)$. Terminating modulo reversal leaves $|x_0 - x_1| \le 1$, so $x = (\lceil n/2 \rceil, \lfloor n/2 \rfloor)$ modulo reversal, matching Proposition~\ref{prop:boxdiag}(5).
+
+\medskip
+\noindent\emph{Case $m = 4$.}
+Write $x = (x_0, x_1, x_2)$. We claim:
+\begin{align*}
+  G_1 \text{ valid} &\iff x_0 \ge x_1 + 1, \\
+  G_2 \text{ valid} &\iff x_1 \ge x_2 + 2.
+\end{align*}
+For $G_1$ ($x_0 \ge 1$): $\delta^\rev = 1^{x_0-1} 0$ has one $0$ at $x_0$ ($\ell(\delta) = x_0$), and $\gamma = 1^{x_1} 0 1^{x_2} 0$ has zeros at $x_1+1$ and $\ell(\gamma) = x_1+x_2+2$. If $\ell(\gamma) \ge \ell(\delta)$, $z_r(\delta^\rev) \le z_r(\gamma)$ holds iff $x_1 + 1 \le x_0$. If $\ell(\gamma) < \ell(\delta)$ (which implies $x_0 > x_1+x_2+2 \ge x_1+1$), then $z_r(\delta^\rev) = 0 \le z_r(\gamma)$ for all $r < \ell(\gamma)$ and $z_{\ell(\gamma)}(\delta^\rev) = 0 < 2 = z_{\ell(\gamma)}(\gamma)$, so Definition~\ref{def:ct}(2) holds strictly. Thus $G_1$ is valid iff $x_0 \ge x_1 + 1$.
+
+For $G_2$ ($x_1 \ge 1$): $\delta^\rev = 1^{x_1-1} 0 1^{x_0} 0$ has zeros at $x_1$ and $\ell(\delta) = x_0+x_1+1$, while $\gamma = 1^{x_2} 0$ has one $0$ at $\ell(\gamma) = x_2+1 \ge 1$. Case~(1) ($\ell(\gamma) \ge \ell(\delta)$) can never hold since $z_{\ell(\delta)}(\delta^\rev) = 2 > 1 \ge z_{\ell(\delta)}(\gamma)$. Case~(2) ($0 < \ell(\gamma) < \ell(\delta)$) holds iff $z_r(\delta^\rev) = 0$ for all $r \le x_2+1$, i.e., $x_1 > x_2+1$, equivalently $x_1 \ge x_2 + 2$ (which automatically implies $x_2 + 1 < x_0 + x_1 + 1$ and $x_1 \ge 2$).
+
+Use the reversal-invariant potential $\Phi_4^{\mathrm{gap}}(x) = (x_0^2 + x_1^2 + x_2^2,\, x_0 + x_2) \in \mathbb{N}^2$. Every valid $G_1$ strictly drops $\Phi_4^{\mathrm{gap}}$ (decreasing $\sum x_j^2$ when $x_0 \ge x_1+2$, or preserving $\sum x_j^2$ and dropping $x_0+x_2$ by $1$ when $x_0 = x_1+1$), and every valid $G_2$ strictly drops $\sum x_j^2$. At termination modulo reversal, no $G_1$ or $G_2$ applies to $x$ or $x^\rev$, so $x_0 \le x_1$, $x_2 \le x_1$, $x_1 \le x_2+1$, and $x_1 \le x_0+1$. Writing $q = \lfloor n/3 \rfloor$, the sole possibilities modulo reversal are $(q,q,q)$ ($n = 3q$), $(q,q+1,q)$ ($n = 3q+1$), and $(q+1,q+1,q)$ ($n = 3q+2$), matching Proposition~\ref{prop:boxdiag}(5).
+
+\medskip
+\noindent\emph{Case $m = 5$.}
+Write $x = (x_0, x_1, x_2, x_3)$. We claim:
+\begin{align*}
+  G_1 \text{ valid} &\iff x_0 \ge x_1 + 1, \\
+  G_2 \text{ valid} &\iff x_1 \ge x_2 + 1 \text{ and } x_0 + x_1 \ge x_2 + x_3 + 1, \\
+  G_3 \text{ valid} &\iff x_2 \ge x_3 + 2.
+\end{align*}
+For $G_1$, $\delta^\rev = 1^{x_0-1} 0$ and the first $0$ of $\gamma = 1^{x_1} 0 1^{x_2} 0 1^{x_3} 0$ lies at $x_1+1$ (with three zeros total), so the identical check as for $m=4$ yields $x_0 \ge x_1+1$. For $G_3$, the first $0$ of $\delta^\rev = 1^{x_2-1} 0 1^{x_1} 0 1^{x_0} 0$ lies at $x_2$ (with three zeros total) and $\gamma = 1^{x_3} 0$ has one $0$ at $\ell(\gamma) = x_3+1$, so the identical check as $G_2$ for $m=4$ yields $x_2 \ge x_3+2$.
+
+For $G_2$ ($x_1 \ge 1$): $\delta^\rev = 1^{x_1-1} 0 1^{x_0} 0$ has zeros at $x_1$ and $\ell(\delta) = x_0+x_1+1$, while $\gamma = 1^{x_2} 0 1^{x_3} 0$ has zeros at $x_2+1$ and $\ell(\gamma) = x_2+x_3+2 \ge 2$.
+\begin{itemize}
+  \item In Case~(1) ($\ell(\gamma) \ge \ell(\delta)$, i.e., $x_0+x_1 \le x_2+x_3+1$): at $r = \ell(\delta)$ we have $z_r(\delta^\rev) = 2$, so $z_r(\gamma) \ge 2$ forces $\ell(\gamma) \le \ell(\delta)$, hence $\ell(\gamma) = \ell(\delta)$ (i.e., $x_0+x_1 = x_2+x_3+1$); comparing the first zeros gives $x_2+1 \le x_1$.
+  \item In Case~(2) ($0 < \ell(\gamma) < \ell(\delta)$, i.e., $x_0+x_1 \ge x_2+x_3+2$): comparing the first zeros gives $x_2+1 \le x_1$ (which also ensures $z_r(\delta^\rev) \le z_r(\gamma)$ for all $r < \ell(\gamma)$), and at $r = \ell(\gamma) < \ell(\delta)$ we automatically have $z_r(\delta^\rev) \le 1 < 2 = z_r(\gamma)$.
+\end{itemize}
+Combining both cases yields $G_2$ valid iff $x_1 \ge x_2 + 1$ and $x_0 + x_1 \ge x_2 + x_3 + 1$.
+
+Use the reversal-invariant potential $\Phi_5^{\mathrm{gap}}(x) = (\sum_{j=0}^3 x_j^2,\, x_0 + x_3) \in \mathbb{N}^2$. Every valid $G_1$ (on $x$ or $x^\rev$), every valid $G_3$, and every valid $G_2$ with $x_1 \ge x_2 + 2$ strictly drops $\Phi_5^{\mathrm{gap}}$.
+
+Suppose no such single-step $\Phi_5^{\mathrm{gap}}$-decreasing move applies to $x$ or $x^\rev$. Replacing $x$ by $x^\rev$ if needed, assume $x_1 \ge x_2$. Then
+\[
+  x_0 \in \{x_1 - 1, x_1\}, \qquad x_3 \in \{x_2 - 1, x_2\}, \qquad x_1 \in \{x_2, x_2 + 1\}.
+\]
+(Notice $x_0, x_3 \ge 0$ always hold because $x \in \mathbb{N}^4$.) Set $d = x_2 \ge 0$. If $x_1 = d + 1$ and $x_0 \ne x_3$, then since $x_0 \in \{d, d+1\}$ and $x_3 \in \{d-1, d\}$, we have $x_0 > x_3$, giving exactly three possible cases:
+\begin{enumerate}
+  \item $(d+1, d+1, d, d) \xrightarrow{G_2} (d+1, d, d+1, d) \xrightarrow{G_1} (d, d+1, d+1, d)$ (valid for all $d \ge 0$): $\sum x_j^2$ is unchanged and $x_0 + x_3$ drops from $2d+1$ to $2d$. (Check: $G_2$ has $d+1 \ge d+1$ and $2d+2 \ge 2d+1$; $G_1$ has $d+1 \ge d+1$.)
+  \item $(d, d+1, d, d-1)$ with $d \ge 1$: $\xrightarrow{G_2} (d, d, d+1, d-1) \xrightarrow{G_3} (d, d, d, d)$. Then $\sum x_j^2$ drops by $2$, from $4d^2+2$ to $4d^2$. (Check: $G_2$ has $d+1 \ge d+1$ and $2d+1 \ge 2d$; $G_3$ has $d+1 \ge (d-1)+2$.)
+  \item $(d+1, d+1, d, d-1)$ with $d \ge 1$: $\xrightarrow{G_2} (d+1, d, d+1, d-1) \xrightarrow{G_3} (d+1, d, d, d)$. Then $\sum x_j^2$ drops by $2$, from $4d^2+2d+3$ to $4d^2+2d+1$. (Check: $G_2$ has $d+1 \ge d+1$ and $2d+2 \ge 2d$; $G_3$ has $d+1 \ge (d-1)+2$.)
+\end{enumerate}
+When no such sequence applies, either $x_1 = x_2$ or ($x_1 = x_2 + 1$ and $x_0 = x_3$). Setting $q = \lfloor n/4 \rfloor$ and checking all allowed values of $(x_0, x_3)$ yields, modulo reversal, exactly the four gap vectors $(q,q,q,q)$ ($n=4q$), $(q,q+1,q,q)$ ($n=4q+1$), $(q,q+1,q+1,q)$ ($n=4q+2$), and $(q+1,q+1,q+1,q)$ ($n=4q+3$). (In particular, when $x_1 = x_2 = 0$, nonnegativity forces $x_0 = x_3 = 0$, giving $n=0$.) By Proposition~\ref{prop:boxdiag}(5) and well-foundedness of $\Phi_5^{\mathrm{gap}}$, $w \prect \wmax(n,5)$ for every $w$, completing the proof of Theorem~\ref{thm:small-m}. \qed
+
+\section{Boundary of Adjacent Cell-Transfer: Data for Proposition~\texorpdfstring{\ref{prop:census}}{5}}
+
+The finite exact-integer census establishing Proposition~\ref{prop:census} is executed by \texttt{verify\_zero\_float.py} (AST count $(0,0,0)$ confirming zero floating-point literals, types, or calls; archived output in \texttt{certificates/results.json}). The smallest parameter pair outside the combined coverage of Theorems~\ref{thm:small-n} and~\ref{thm:small-m} is $(n,m) = (4,6)$ ($R = 10$). Table~\ref{tab:census} summarizes all finite checks archived in \texttt{certificates/results.json}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact integer computational checks archived in \texttt{certificates/results.json}.}
+\label{tab:census}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Check (domain) & Count & Verified \\
+\midrule
+Box diagonal identification ($d,q \in [0,5]$; $n,m$ ranges) & 322 & 322 \\
+Theorem~\ref{thm:divisible-m} step checks ($8$ pairs $(n,d)$; $834$ instances) & 4076 & 4076 \\
+Theorem~\ref{thm:divisible-n} step checks ($8$ pairs $(m,q)$; $834$ instances) & 4076 & 4076 \\
+Theorem~\ref{thm:small-n} rules \& sinks, $n=2$ ($m=1$ to $25$) & 3275 & 3275 \\
+Theorem~\ref{thm:small-n} rules \& sinks, $n=3$ ($m=1$ to $16$) & 4844 & 4844 \\
+Theorem~\ref{thm:small-m} rules \& sinks, $m=3$ ($n=0$ to $25$) & 351 & 351 \\
+Theorem~\ref{thm:small-m} rules \& sinks, $m=4$ ($n=0$ to $20$) & 1771 & 1771 \\
+Theorem~\ref{thm:small-m} rules \& sinks, $m=5$ ($n=0$ to $14$) & 3060 & 3060 \\
+Proposition~\ref{prop:census} census pairs ($R \in [4,16]$, $\min(n,m)\le 6$ for $R\ge 15$) & 112 & 111 unique \\
+Proposition~\ref{prop:census} total reversal classes & 41628 & 41628 \\
+Direct Pieri checks ($a=2, a'=3, R \le 8$, $28$ posets) & 269 & 269 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the sole exception $(n,m) = (6,8)$ ($R=14$, $1{,}519$ reversal classes), the sinks of $G_{6,8}$ are
+\begin{align*}
+  \wmax(6,8) &= 00101010101010, \\
+  s_1 &= 01010011001010, \\
+  s_3 &= 00101100110100.
+\end{align*}
+Expanding $r_{\iota_{1,2}(w)}$ into the Schur basis via exact integer Pieri multiplication ($N = 20$) yields $345$, $342$, and $344$ nonzero Schur terms for $\wmax(6,8)$, $s_1$, and $s_3$, respectively, and:
+\begin{itemize}
+  \item $r_{\iota_{1,2}(\wmax(6,8))} - r_{\iota_{1,2}(s_1)}$: $322$ positive coefficients, $0$ negative coefficients, minimum coefficient $0$, sum of coefficient differences $102780$ (the reverse difference has $322$ negative coefficients and minimum $-1957$);
+  \item $r_{\iota_{1,2}(\wmax(6,8))} - r_{\iota_{1,2}(s_3)}$: $322$ positive coefficients, $0$ negative coefficients, minimum coefficient $0$, sum of coefficient differences $78469$ (the reverse difference has $322$ negative coefficients and minimum $-1448$).
+\end{itemize}
+Thus Conjecture~12 of~\cite{TvW2018} continues to hold at $(n,m) = (6,8)$ for $(a,a') = (1,2)$, while showing that adjacent binary cell-transfers alone do not reach $\wmax(6,8)$ from $s_1$ or $s_3$. (Schur-positivity of these two differences for general $a' > a \ge 1$ is not computed here; only $(a,a') = (1,2)$ is certified.)
+
+\section*{Acknowledgments}
+The author thanks Foster Tom and Stephanie van Willigenburg for their clear exposition of equitable ribbons and cell-transfer moves in~\cite{TvW2018}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BTVW2006}
+L.~J.~Billera, H.~Thomas, and S.~van~Willigenburg,
+\emph{Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions},
+Adv.\ Math.\ \textbf{204} (2006), 204-240.
+
+\bibitem{MvW2012}
+P.~R.~W.~McNamara and S.~van~Willigenburg,
+\emph{Maximal supports and Schur-positivity among connected skew shapes},
+European J.\ Combin.\ \textbf{33} (2012), 1190-1206.
+
+\bibitem{TvW2018}
+F.~Tom and S.~van~Willigenburg,
+\emph{Necessary conditions for Schur-maximality},
+Electron.\ J.\ Combin.\ \textbf{25}(2) (2018), Paper P2.30 (arXiv:1711.10000v2).
+
+\end{thebibliography}
+
+\appendix
+
+\section{Separation of Analytical Proofs, Exact Computations, Numerical Checks, and Lean Formalization}
+
+To make verification boundaries explicit, we separate the four verification layers accompanying this manuscript (all archived in the public MIT repository):
+
+\begin{enumerate}
+  \sloppy
+  \item \textbf{Analytical proofs} (Sections~2-4): Lemma~\ref{lem:bin-red}, Corollary~\ref{cor:uniq}, Lemma~\ref{lem:endpoint}, Proposition~\ref{prop:boxdiag}, and Theorems~\ref{thm:divisible-m}, \ref{thm:divisible-n}, \ref{thm:small-n}, and~\ref{thm:small-m} are proved unconditionally by hand for all integers $a' > a \ge 1$ and all stated $n, m, d, q$, relying only on~\cite[Theorem~4.1]{BTVW2006} and~\cite[Definition~9, Theorem~33]{TvW2018}.
+  \item \textbf{Finite exact-integer Python verification} (\texttt{verify\_zero\_float.py}, \texttt{tests/}): Uses exact integer arithmetic (AST count $(0,0,0)$ for floats) and establishes Proposition~\ref{prop:census} over its stated finite domain ($112$ pairs with $R \in [4,16]$, $\min(n,m) \le 6$ for $R \in \{15,16\}$, and $(6,8)$ Pieri expansion at $(a,a')=(1,2)$ only). It also checks finite slices of Proposition~\ref{prop:boxdiag} and Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} as listed in Table~\ref{tab:census}, and \texttt{pytest -W error} passes $8$ regression tests.
+  \item \textbf{High-precision numerical cross-check} (\texttt{hp\_check.py}): Performs a 50-digit \texttt{mpmath} numerical cross-check of the box-diagonal ceiling formula ($117$ checks) and hook-length/determinant standard Young tableau counts for small ribbons and the $(6,8)$ sink words at $N=20$ (relative error $0.0$ to 50 digits). This is solely a high-precision numerical cross-check and does not prove exactness.
+  \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization} (\texttt{lean/}): Built with zero Mathlib dependencies, \texttt{warningAsError := true}, and checked by \texttt{AuditAxioms.lean} and \texttt{leanchecker (fresh mode)}. All $45$ audited declarations depend only on a subset of \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (no \texttt{sorryAx} or custom axioms). \emph{Exact scope:} the Lean development formalizes the core discrete arithmetic lemmas, the binary sign-invariance step, leftmost extremizer existence, the $L^1$ prefix-sum potential drop, the exact sink classifications and quadratic/lexicographic potential drops for $n \in \{2,3\}$ and $m \in \{3,4,5\}$, and kernel-decided checks that $\wmax(6,8)$, $s_1$, and $s_3$ are sinks of $G_{6,8}$. It does \emph{not} formalize symmetric functions, Schur-positivity, Pieri's rule,~\cite[Theorem~4.1]{BTVW2006},~\cite[Theorem~33]{TvW2018}, or the full $112$-pair census of Proposition~\ref{prop:census}.
+\end{enumerate}
+
+Table~\ref{tab:lean} lists all $45$ declarations verified by \texttt{lean/AuditAxioms.lean} verbatim, together with their exact axiom footprints.
+
+\begin{longtable}{@{}p{0.40\textwidth}p{0.34\textwidth}p{0.20\textwidth}@{}}
+\caption{Verbatim list of the $45$ Lean~4.36.0 declarations audited in \texttt{lean/AuditAxioms.lean}.}\label{tab:lean}\\
+\toprule
+Declaration (in \texttt{EquitableRibbons}) & Statement & Axioms \\
+\midrule
+\endfirsthead
+\toprule
+Declaration (in \texttt{EquitableRibbons}) & Statement & Axioms \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{binary\_reduction\_nonneg} & $(a'-a)k \ge 0 \iff k \ge 0$ & \texttt{p, Q} \\
+\texttt{binary\_reduction\_pos} & $(a'-a)k > 0 \iff k > 0$ & \texttt{p, Q} \\
+\texttt{cor\_ineq\_no\_near\_concat} & $a+a > a'$ ($a < a' < 2a$) & \texttt{p, Q} \\
+\texttt{endpoint\_norm\_strict} & Strict sum bound on words with $a$ & \texttt{p, Q} \\
+\texttt{thm1\_potential\_drop} & $|s+1|+1 = |s|$ ($s \le -1$) & \texttt{p, Q} \\
+\texttt{thm2\_potential\_drop} & $|u-1|+1 = |u|$ ($u \ge 1$) & \texttt{p, Q} \\
+\texttt{thm1\_step\_psi\_lt} & \texttt{l1Psi} drops by $1$ ($S_i \le -1$) & \texttt{p, Q} \\
+\texttt{thm2\_step\_psi\_lt} & \texttt{l1Psi} drops by $1$ ($U_i \ge 1$) & \texttt{p, Q} \\
+\texttt{exists\_leftmost\_min} & Leftmost minimum exists & \texttt{p, C, Q} \\
+\texttt{exists\_leftmost\_max} & Leftmost maximum exists & \texttt{p, C, Q} \\
+\texttt{thm1\_gap\_ineq} & $(S_r-S_i)+(S_l-S_i) \ge 1$ & \texttt{p, Q} \\
+\texttt{thm1\_p\_next\_pos} & $d+S_{i+1}-S_i \ge 1$ & \texttt{p, Q} \\
+\texttt{thm1\_len\_ge} & Length bound, Thm.~\ref{thm:divisible-m} Case~1 & \texttt{p, Q} \\
+\texttt{thm1\_k\_i\_gt\_ell} & $(S_{2i}-S_i)+(-S_i) \ge 1$ & \texttt{p, Q} \\
+\texttt{thm1\_strict\_lt} & $(S_{\mathrm{end}}-S_i)+(S_u-S_i) \ge 2$ & \texttt{p, Q} \\
+\texttt{thm1\_ell\_gamma\_pos} & $d-S_n \ge 2$ & \texttt{p, Q} \\
+\texttt{thm2\_gap\_ineq} & $(U_i-U_l)+(U_i-U_r) \ge 1$ & \texttt{p, Q} \\
+\texttt{thm2\_x\_pos} & $q+U_i-U_l \ge 2$ & \texttt{p, Q} \\
+\texttt{thm2\_eq\_len\_strict} & $2U_i-1 \ge 1$ & \texttt{p, Q} \\
+\texttt{thm2\_gt\_len\_strict} & $(U_i-U_u)+U_i \ge 2$ & \texttt{p, Q} \\
+\texttt{n2\_sink\_classification} & Sink profiles, $n=2$ mod $3$ & \texttt{p, C, Q} \\
+\texttt{n2\_m1\_drop} & $\Phi_2$ drop for $M_1$ & \texttt{p, Q} \\
+\texttt{n2\_m2\_drop} & $\Phi_2$ drop for $M_2$ & \texttt{p, Q} \\
+\texttt{n3\_sink\_classification} & Sink profiles, $n=3$ mod $4$ & \texttt{p, C, Q} \\
+\texttt{n3\_m1\_drop} & $\Phi_3$ drop for $M_1$ & \texttt{p, Q} \\
+\texttt{n3\_m2\_ge2\_drop} & $\Phi_3$ drop for $M_2$ ($p_2 \ge p_1+2$) & \texttt{p, Q} \\
+\texttt{n3\_m3\_drop} & $\Phi_3$ drop for $M_3$ & \texttt{p, Q} \\
+\texttt{n3\_multi\_dd11\_drop} & $\Phi_3$ drop, $(d,d,d+1,d+1)$ & \texttt{p, Q} \\
+\texttt{n3\_multi\_dd12\_drop} & $\Phi_3$ drop, $(d,d,d+1,d+2)$ & \texttt{p, Q} \\
+\texttt{n3\_multi\_d1d12\_drop} & $\Phi_3$ drop, $(d+1,d,d+1,d+2)$ & \texttt{p, Q} \\
+\texttt{m3\_sink\_classification} & Sink gaps, $m=3$ & \texttt{p, C, Q} \\
+\texttt{m3\_drop} & $x_0^2+x_1^2$ drop, $x_0 \ge x_1+2$ & \texttt{p, Q} \\
+\texttt{m4\_sink\_classification} & Sink gaps, $m=4$ mod $3$ & \texttt{p, C, Q} \\
+\texttt{m4\_g1\_drop} & $\Phi_4^{\mathrm{gap}}$ drop for $G_1$ & \texttt{p, Q} \\
+\texttt{m4\_g2\_drop} & $\Phi_4^{\mathrm{gap}}$ drop for $G_2$ & \texttt{p, Q} \\
+\texttt{m5\_sink\_classification} & Sink gaps, $m=5$ mod $4$ & \texttt{p, C, Q} \\
+\texttt{m5\_g1\_drop} & $\Phi_5^{\mathrm{gap}}$ drop for $G_1$ & \texttt{p, Q} \\
+\texttt{m5\_g2\_ge2\_drop} & $\Phi_5^{\mathrm{gap}}$ drop for $G_2$ ($x_1 \ge x_2+2$) & \texttt{p, Q} \\
+\texttt{m5\_g3\_drop} & $\Phi_5^{\mathrm{gap}}$ drop for $G_3$ & \texttt{p, Q} \\
+\texttt{m5\_multi\_d11dd\_drop} & $\Phi_5^{\mathrm{gap}}$ drop, $(d+1,d+1,d,d)$ & \texttt{p, Q} \\
+\texttt{m5\_multi\_dd1dm1\_drop} & $\Phi_5^{\mathrm{gap}}$ drop, $(d,d+1,d,d-1)$ & \texttt{p, Q} \\
+\texttt{m5\_multi\_d1d1dm1\_drop} & $\Phi_5^{\mathrm{gap}}$ drop, $(d+1,d+1,d,d-1)$ & \texttt{p, Q} \\
+\texttt{exc\_6\_8\_pmax\_is\_sink} & Kernel \texttt{decide}: $\wmax(6,8)$ sink & \texttt{p} \\
+\texttt{exc\_6\_8\_s1\_is\_sink} & Kernel \texttt{decide}: $s_1$ sink & \texttt{p} \\
+\texttt{exc\_6\_8\_s3\_is\_sink} & Kernel \texttt{decide}: $s_3$ sink & \texttt{p} \\
+\end{longtable}
+\noindent\emph{Axiom abbreviations:} \texttt{p} = \texttt{propext}, \texttt{C} = \texttt{Classical.choice}, \texttt{Q} = \texttt{Quot.sound}.
+
+\end{document}

@@ -1,0 +1,177 @@
+{
+  "ast_zero_float": [
+    0,
+    0,
+    0
+  ],
+  "box_diagonal_checks": 322,
+  "pieri_direct_checks": {
+    "class_comparisons": 269,
+    "equitable_a2_r_max": 8,
+    "exception_6_8_a1_a2": {
+      "N": 20,
+      "p_max_minus_s1": {
+        "min_coeff": 0,
+        "neg_count": 0,
+        "pos_count": 322,
+        "schur_positive": true,
+        "sum_diff": 102780
+      },
+      "p_max_minus_s3": {
+        "min_coeff": 0,
+        "neg_count": 0,
+        "pos_count": 322,
+        "schur_positive": true,
+        "sum_diff": 78469
+      },
+      "p_max_terms": 345,
+      "s1_minus_p_max": {
+        "min_coeff": -1957,
+        "neg_count": 322,
+        "pos_count": 0,
+        "schur_positive": false,
+        "sum_diff": -102780
+      },
+      "s1_terms": 342,
+      "s3_minus_p_max": {
+        "min_coeff": -1448,
+        "neg_count": 322,
+        "pos_count": 0,
+        "schur_positive": false,
+        "sum_diff": -78469
+      },
+      "s3_terms": 344
+    },
+    "posets_checked": 28
+  },
+  "proposition_5_census": {
+    "exceptions": [
+      {
+        "R": 14,
+        "m": 8,
+        "n": 6,
+        "num_classes": 1519,
+        "p_max": "00101010101010",
+        "sinks": [
+          "00101010101010",
+          "00101100110100",
+          "01010011001010"
+        ]
+      }
+    ],
+    "full_r_max": 14,
+    "min_nm_cap_r15_16": 6,
+    "r_range": [
+      4,
+      16
+    ],
+    "total_classes": 41628,
+    "total_pairs": 112,
+    "unique_sink_pairs": 111
+  },
+  "theorem_1_exhaustive": {
+    "instances": 834,
+    "pairs": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "steps": 4076
+  },
+  "theorem_2_exhaustive": {
+    "instances": 834,
+    "pairs": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "steps": 4076
+  },
+  "theorem_3_exhaustive": {
+    "n2_m_range": [
+      1,
+      25
+    ],
+    "n2_profiles_checked": 3275,
+    "n3_m_range": [
+      1,
+      16
+    ],
+    "n3_profiles_checked": 4844
+  },
+  "theorem_4_exhaustive": {
+    "m3_gaps_checked": 351,
+    "m3_n_range": [
+      0,
+      25
+    ],
+    "m4_gaps_checked": 1771,
+    "m4_n_range": [
+      0,
+      20
+    ],
+    "m5_gaps_checked": 3060,
+    "m5_n_range": [
+      0,
+      14
+    ]
+  }
+}
