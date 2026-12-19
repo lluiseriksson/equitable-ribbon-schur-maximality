@@ -35,29 +35,29 @@
 \begin{document}
 
 \begin{abstract}
-Let $\Rposet((a')^n a^m)$ denote the poset of ribbon Schur functions indexed by compositions with $n$ parts equal to $a'$ and $m$ parts equal to $a$ ($a' > a \ge 1$), ordered by Schur-positivity $r_\alpha \ge_s r_\beta$ (meaning $r_\alpha - r_\beta$ expands nonnegatively in the Schur basis). For equitable ribbons ($a' = a+1$), Conjecture~12 of Tom and van Willigenburg (arXiv:1711.10000v2; \emph{Electron.\ J.\ Combin.}\ 25(2), 2018, \#P2.30), derived from Conjecture~1.3 of McNamara and van Willigenburg (\emph{European J.\ Combin.}\ 33, 2012, 1190-1206), asserts that the box diagonal diagram $P_{n+m, (n+m)a-m+1}$ is the unique maximal element of $\Rposet((a+1)^n a^m)$.
+Let $\Rposet((a')^n a^m)$ denote the poset of ribbon Schur functions indexed by compositions with $n$ parts equal to $a'$ and $m$ parts equal to $a$ ($a' > a \ge 1$), ordered by Schur-positivity $r_\alpha \ge_s r_\beta$ (meaning $r_\alpha - r_\beta$ expands nonnegatively in the Schur basis). Recall that a ribbon is \emph{equitable} if both its row lengths and its column lengths differ by at most $1$; for $a \ge 2$ every element of $\Rposet((a+1)^n a^m)$ is equitable, whereas for $a = 1$ the equitable ribbons form a subposet of $\Rposet(2^n 1^m)$. Conjecture~12 of Tom and van Willigenburg (arXiv:1711.10000v2; \emph{Electron.\ J.\ Combin.}\ 25(2), 2018, \#P2.30), stemming from Conjecture~1.3 of McNamara and van Willigenburg (\emph{European J.\ Combin.}\ 33, 2012, 1190-1206), asserts that the box diagonal diagram $P_{n+m, (n+m)a-m+1}$ is the unique maximal (equivalently, unique greatest) element of $\Rposet((a+1)^n a^m)$.
 
-We prove unconditionally and purely analytically (given~\cite[Theorem~4.1]{BTVW2006} and~\cite[Definition~9, Theorem~33]{TvW2018}) that this statement holds in the stronger form of admitting a unique greatest Schur-equivalence class (and hence a unique greatest element up to reversal whenever $a' < 2a$, including all equitable ribbons $a' = a+1$), simultaneously for all integers $a' > a \ge 1$, in four infinite families:
+We prove unconditionally and purely analytically (given~\cite[Theorem~4.1]{BTVW2006} and~\cite[Corollary~8, Definition~9, Theorem~33]{TvW2018}) that $[\iota_{a,a'}(\wmax(n,m))]$ is the unique greatest Schur-equivalence class of $\Rposet((a')^n a^m)$ (and consists solely of the word and its reversal whenever $a' < 2a$ or $(a,a')=(1,2)$, encompassing all equitable ribbons $a' = a+1$), simultaneously for all integers $a' > a \ge 1$, via universal binary cell-transfer reachability, in four infinite families:
 (1) $m = d(n+1)$ for all $n, d \ge 0$ (strengthening Corollary~80 of~\cite{TvW2018} from maximality to unique greatest element);
 (2) $n = q(m-1)$ for all $m \ge 2$ and $q \ge 0$;
 (3) $n \le 3$ for all $m \ge 0$; and
 (4) $m \le 5$ for all $n \ge 0$.
-In each case the proof reduces Theorem~33 of~\cite{TvW2018} to a parameter-free relation on binary words over $\{0,1\}$ governed by explicit $L^1$ prefix-sum or lexicographic quadratic potentials, with no computer assistance used in Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m}.
+In each case the proof reduces Theorem~33 of~\cite{TvW2018} to a parameter-free relation on binary words over $\{0,1\}$ governed by explicit $L^1$ prefix-sum or lexicographic quadratic potentials, with no computer assistance used in Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m}. Note that in a finite poset having a unique maximal element is logically equivalent to having a unique greatest element; the results below strengthen Corollary~80 of~\cite{TvW2018} (which established maximality without uniqueness), extend Conjecture~12 to arbitrary two-part alphabets $\{a,a'\}$, and establish universal reachability under binary cell-transfer.
 
-Separately, to determine the exact boundary of adjacent binary cell-transfer alone, we execute a finite exact-integer census over all $112$ parameter pairs $(n,m)$ with $n,m \ge 1$ and $4 \le n+m \le 16$ (all pairs for $n+m \le 14$, and $\min(n,m) \le 6$ for $n+m \in \{15,16\}$), totaling $41{,}628$ reversal classes. In $111$ of the $112$ pairs, the box diagonal word is the unique adjacent cell-transfer sink; the sole exception is $(n,m)=(6,8)$ ($1{,}519$ classes), which has two extra sinks whose differences from the box diagonal word are verified by exact integer Pieri expansion at $(a,a')=(1,2)$ ($N=20$) to be strictly Schur-positive. Additional finite exact Python checks, a 50-digit \texttt{mpmath} numerical cross-check (not a proof of exactness), and a Pure-\texttt{Init} Lean~4.36.0 formalization of $45$ core discrete lemmas, potential drops, sink classifications, and $(6,8)$ sink witnesses are documented separately in Appendix~A.
+Separately, to determine the exact boundary of adjacent binary cell-transfer alone, we execute a finite exact-integer census over all $112$ parameter pairs $(n,m)$ with $n,m \ge 1$ and $4 \le n+m \le 16$ (all pairs for $n+m \le 14$, and $\min(n,m) \le 6$ for $n+m \in \{15,16\}$), totaling $41{,}628$ reversal classes. In $111$ of the $112$ pairs, the box diagonal word is the unique adjacent cell-transfer sink; the sole exception in this finite domain is $(n,m)=(6,8)$ ($1{,}519$ classes), whose loopless acyclic transfer digraph has two extra sinks; at $(a,a')=(1,2)$ ($N=20$), exact integer Pieri expansion verifies that both differences from the box diagonal word are strictly Schur-positive (nonnegative and nonzero). Additional finite exact Python checks, a 50-digit \texttt{mpmath} numerical cross-check (not a proof of exactness), and a Pure-\texttt{Init} Lean~4.36.0 formalization of $45$ core discrete lemmas, potential drops, sink classifications, and $(6,8)$ sink witnesses are documented separately in Appendix~A.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Let $\alpha = (\alpha_1, \dots, \alpha_R)$ be a composition of $N$, and let $r_\alpha$ denote the associated ribbon Schur function (the skew Schur function of the connected skew diagram with no $2 \times 2$ subdiagram whose row lengths are $\alpha_1, \dots, \alpha_R$). A symmetric function is \emph{Schur-positive} if all coefficients in its expansion into the Schur basis $\{s_\lambda\}$ are nonnegative. This induces a preorder on compositions of $N$ via $\alpha \ge_s \beta$ if $r_\alpha - r_\beta$ is Schur-positive, and a partial order on Schur-equivalence classes $[\alpha] = \{\beta : r_\beta = r_\alpha\}$.
+Let $\alpha = (\alpha_1, \dots, \alpha_R)$ be a composition of $N$, and let $r_\alpha$ denote the associated ribbon Schur function (the skew Schur function of the connected skew diagram with no $2 \times 2$ subdiagram whose row lengths are $\alpha_1, \dots, \alpha_R$). A symmetric function is \emph{Schur-positive} if all coefficients in its expansion into the Schur basis $\{s_\lambda\}$ are nonnegative, and \emph{strictly Schur-positive} if it is Schur-positive and nonzero. This induces a preorder on compositions of $N$ via $\alpha \ge_s \beta$ if $r_\alpha - r_\beta$ is Schur-positive, and a partial order on Schur-equivalence classes $[\alpha] = \{\beta : r_\beta = r_\alpha\}$.
 
 By the theorem of Billera, Thomas, and van Willigenburg~\cite[Theorem~4.1]{BTVW2006}, two compositions $\alpha$ and $\beta$ satisfy $r_\alpha = r_\beta$ if and only if they admit factorizations $\alpha = \alpha^1 \circ \dots \circ \alpha^k$ and $\beta = \beta^1 \circ \dots \circ \beta^k$ (with respect to the composition operation $\circ$ built from concatenation and near-concatenation) such that $\beta^i \in \{\alpha^i, (\alpha^i)^\rev\}$ for each $i$, where $\gamma^\rev = (\gamma_{\ell(\gamma)}, \dots, \gamma_1)$ denotes reversal. In particular, $r_\alpha = r_{\alpha^\rev}$ always holds.
 
-McNamara and van Willigenburg~\cite{MvW2012} proved that any connected skew shape that is maximal under Schur-positivity among all connected skew shapes of size $N$ must be an \emph{equitable ribbon}, meaning that all of its row lengths belong to $\{a, a+1\}$ for some positive integer $a$. They conjectured the unique maximal elements in~\cite[Conjecture~1.3]{MvW2012}. (Throughout, theorem, lemma, corollary, definition, and conjecture numbers for~\cite{TvW2018} follow the globally consecutive numbering of arXiv:1711.10000v2; note that~\cite{TvW2018} attributes this conjecture to ``McNamara and Pylyavskyy'' in prose while citing~\cite[Conjecture~1.3]{MvW2012}.)
+McNamara and van Willigenburg~\cite{MvW2012} proved that any connected skew shape that is maximal under Schur-positivity among all connected skew shapes of size $N$ must be an \emph{equitable ribbon}, meaning that both its row lengths and its column lengths differ by at most $1$ (see~\cite[Definition~3.4]{MvW2012} and~\cite[Section~2.2]{TvW2018}). When row lengths lie in $\{a, a+1\}$ with $a \ge 2$, every column has length $1$ or $2$, so column equitability is automatic; when $a = 1$, row lengths in $\{1,2\}$ need not imply column equitability (for instance, $(2,1,2)$ has column lengths $(1,3,1)$). The maximal-element conjecture originated with McNamara and Pylyavskyy and was published in~\cite[Conjecture~1.3]{MvW2012}. (Throughout, theorem, lemma, corollary, definition, and conjecture numbers for~\cite{TvW2018} follow the globally consecutive numbering of arXiv:1711.10000v2.)
 
-Let $\Rposet((a')^n a^m)$ denote the poset of ribbon Schur functions indexed by compositions with $n$ parts equal to $a'$ and $m$ parts equal to $a$, where $a' > a \ge 1$ and $n, m \ge 0$ (not both zero). When $a' = a+1$, these are the equitable ribbon posets $\Rposet((a+1)^n a^m)$ of~\cite{TvW2018}. For $R = n+m \ge 1$ and $S = Ra - m + 1$, the box diagonal diagram $P_{R,S}$ is defined in~\cite[Definition~9]{TvW2018} as the skew shape consisting of those cells of an $R \times S$ grid whose interior or top-left corner is intercepted by the main diagonal line $y = \frac{R}{S}x$ from $(0,0)$ to $(S,R)$. Conjecture~12 of~\cite{TvW2018} states that for every $a \ge 1$ and $n, m \ge 0$, $P_{n+m, (n+m)a-m+1}$ is the unique maximal element of $\Rposet((a+1)^n a^m)$.
+Let $\Rposet((a')^n a^m)$ denote the poset of ribbon Schur functions indexed by compositions with $n$ parts equal to $a'$ and $m$ parts equal to $a$, where $a' > a \ge 1$ and $n, m \ge 0$ (not both zero). When $a' = a+1$ and $a \ge 2$, these coincide with the equitable ribbon posets $\Rposet((a+1)^n a^m)$ of~\cite{TvW2018}; for $a = 1$, the equitable ribbons form a subposet of $\Rposet(2^n 1^m)$ (containing the box diagonal diagram $P_{n+m, n+1}$ by~\cite[Corollary~15]{TvW2018}). For $R = n+m \ge 1$ and $S = Ra - m + 1$, the box diagonal diagram $P_{R,S}$ is defined in~\cite[Definition~9]{TvW2018} as the skew shape consisting of those cells of an $R \times S$ grid whose interior or top-left corner is intercepted by the main diagonal line $y = \frac{R}{S}x$ from $(0,0)$ to $(S,R)$. Conjecture~12 of~\cite{TvW2018} states that for every $a \ge 1$ and $n, m \ge 0$, $P_{n+m, (n+m)a-m+1}$ is the unique maximal element of $\Rposet((a+1)^n a^m)$.
 
 Prior partial confirmations in~\cite{TvW2018} cover the chain cases $n=1$, $m=1$, and $(n,m) \in \{(2,2),(2,3)\}$ (Theorem~35), the case $m=2$ (Corollary~53), and maximality (without establishing dominance over all elements) for $m = d(n+1)$ (Corollary~80).
 
@@ -86,12 +86,12 @@ For all integers $a' > a \ge 1$, $n \in \{0,1,2,3\}$, and $m \ge 0$ (not both ze
 For all integers $a' > a \ge 1$, $m \in \{0,1,2,3,4,5\}$, and $n \ge 0$ (not both zero), the class $[\iota_{a,a'}(\wmax(n,m))]$ is the unique greatest element of $\Rposet((a')^n a^m)$.
 \end{theorem}
 
-Specializing to $a' = a+1$ confirms Conjecture~12 of~\cite{TvW2018} unconditionally for all equitable ribbons in these four infinite families, with uniqueness up to reversal (Corollary~\ref{cor:uniq}). Note that for $a' > a+1$, $\iota_{a,a'}(\wmax(n,m))$ is no longer a box diagonal diagram $P_{R,S}$ (since box diagonal diagrams have row lengths differing by at most $1$ by~\cite[Corollary~15]{TvW2018}), so Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} extend the equitable-ribbon statement to arbitrary two-part alphabets $\{a, a'\}$.
+Specializing to $a' = a+1$ confirms Conjecture~12 of~\cite{TvW2018} unconditionally for all equitable ribbons in these four infinite families, with uniqueness up to reversal (Corollary~\ref{cor:uniq}). Note that for $a' > a+1$ and $n, m \ge 1$, the composition $\iota_{a,a'}(\wmax(n,m))$ contains both $a$ and $a'$ and therefore is not a box diagonal diagram $P_{R,S}$ (since box diagonal diagrams have row lengths differing by at most $1$ by~\cite[Corollary~15]{TvW2018}), whereas the constant cases $n=0$ and $m=0$ are always box diagonal diagrams ($a^m = P_{m,m(a-1)+1}$ and $(a')^n = P_{n,n(a'-1)+1}$). Thus Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} extend the equitable-ribbon statement to arbitrary two-part alphabets $\{a, a'\}$.
 
-Our proofs of Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} are purely analytical given~\cite[Theorem~4.1]{BTVW2006} and~\cite[Definition~9, Theorem~33]{TvW2018}. Separately, we report a finite computational study locating the exact threshold where adjacent binary cell-transfer alone ceases to reach $\wmax(n,m)$:
+Our proofs of Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} are purely analytical given~\cite[Theorem~4.1]{BTVW2006} and~\cite[Corollary~8, Definition~9, Theorem~33]{TvW2018} (with~\cite[Corollary~8]{TvW2018} used only for the reversal-uniqueness statement at $(a,a')=(1,2)$ in Corollary~\ref{cor:uniq}). Separately, we report a finite computational study locating the exact threshold where adjacent binary cell-transfer alone ceases to reach $\wmax(n,m)$:
 
 \begin{proposition}[Finite Exact-Integer Census]\label{prop:census}
-Let $G_{n,m}$ be the directed graph on reversal classes of binary words with $n$ ones and $m$ zeros whose edges are induced by valid adjacent binary cell-transfers $\delta 1 0 \gamma \to \delta 0 1 \gamma$ (Definition~\ref{def:ct}). Among all $112$ parameter pairs $(n,m)$ with $n,m \ge 1$ and $4 \le n+m \le 16$ covering all pairs with $n+m \le 14$ and all pairs with $\min(n,m) \le 6$ for $n+m \in \{15,16\}$ ($41{,}628$ reversal classes in total), $G_{n,m}$ has $[\wmax(n,m)]$ as its unique sink in $111$ cases. The sole exception in this domain is $(n,m) = (6,8)$ ($R=14$, $1{,}519$ reversal classes), whose sinks are $[\wmax(6,8)]$ together with
+Let $G_{n,m}$ be the loopless directed graph on reversal classes of binary words with $n$ ones and $m$ zeros, having a directed edge $[u] \to [v]$ whenever $[u] \ne [v]$ and some representatives admit a valid adjacent binary cell-transfer $\delta 1 0 \gamma \to \delta 0 1 \gamma$ (Definition~\ref{def:ct}). Then $G_{n,m}$ is acyclic, so every vertex reaches at least one sink. Among all $112$ parameter pairs $(n,m)$ with $n,m \ge 1$ and $4 \le n+m \le 16$ covering all pairs with $n+m \le 14$ and all pairs with $\min(n,m) \le 6$ for $n+m \in \{15,16\}$ ($41{,}628$ reversal classes in total), $G_{n,m}$ has $[\wmax(n,m)]$ as its unique sink (hence reachable from every vertex) in $111$ cases. The sole exception in this finite domain is $(n,m) = (6,8)$ ($R=14$, $1{,}519$ reversal classes), whose sinks are $[\wmax(6,8)]$ (represented by $\wmax(6,8)^\rev = 00101010101010$, where $\wmax(6,8) = 01010101010100$ from~\eqref{eq:wmax-def}) together with
 \[
   s_1 = 01010011001010 \qquad\text{and}\qquad s_3 = 00101100110100.
 \]
@@ -133,7 +133,7 @@ Since $a' - a > 0$, this difference is nonnegative if and only if $c_r(\delta^\r
 \end{proof}
 
 \begin{remark}[Strictness in Definition~\ref{def:ct}(2)]
-The strict inequality $c_{\ell(\gamma)}(\delta^\rev) > c_{\ell(\gamma)}(\gamma)$ in condition~(2) of Definition~\ref{def:ct} is essential and cannot be weakened to $\ge$ (matching~\cite[Theorem~33]{TvW2018}).
+The strict inequality $c_{\ell(\gamma)}(\delta^\rev) > c_{\ell(\gamma)}(\gamma)$ in condition~(2) of Definition~\ref{def:ct} is essential and cannot be weakened to $\ge$. Indeed, with $\delta = 00$ and $\gamma = 0$, the weakened condition would permit $00100 \to 00010$; for $(a,a')=(1,2)$, letting $\alpha=(1,1,2,1,1)$ and $\beta=(1,1,1,2,1)$, exact Schur expansion gives $r_\alpha = s_{222} + s_{2211} + s_{21111}$ and $r_\beta = s_{2211} + s_{21111}$, so $r_\beta - r_\alpha = -s_{222}$ fails to be Schur-positive.
 \end{remark}
 
 \begin{corollary}[Uniqueness]\label{cor:uniq}
@@ -143,7 +143,19 @@ If $w_0 \in \{0,1\}^{n+m}$ satisfies $w \prect w_0$ for every $w \in \{0,1\}^{n+
 \begin{proof}
 By Lemma~\ref{lem:bin-red}, $r_{\iota_{a,a'}(w_0)} \ge_s r_\beta$ for all $\beta \in \Rposet((a')^n a^m)$. Since $\ge_s$ is a partial order on Schur-equivalence classes, antisymmetry implies that $[\iota_{a,a'}(w_0)]$ is the unique greatest (and unique maximal) element of $\Rposet((a')^n a^m)$.
 
-For the second claim, the case $(a,a') = (1,2)$ (and in fact all equitable ribbons $a' = a+1, a \ge 1$) is~\cite[Corollary~8]{TvW2018}. For any integers $a, a'$ with $1 \le a < a' < 2a$ (which forces $a \ge 2$), suppose for contradiction that a composition $\alpha$ with parts in $\{a,a'\}$ satisfies $r_\alpha = r_\beta$ for some $\beta \notin \{\alpha, \alpha^\rev\}$. By~\cite[Theorem~4.1]{BTVW2006}, $\alpha$ decomposes via composition as $\alpha = \mu \circ \nu$ with $\mu$ and $\nu$ both nonsymmetric. In particular $\ell(\nu) \ge 2$ (a length-$1$ composition is symmetric) and $\mu$ is not all $1$'s (since $1^k$ is symmetric), so $\alpha$ is built from copies of $\nu$ via concatenation and near-concatenation with at least one near-concatenation. The first and last parts of $\alpha$ equal $\nu_1$ and $\nu_{\ell(\nu)}$, respectively, so $\nu_1, \nu_{\ell(\nu)} \in \{a, a'\}$. Meanwhile, any near-concatenation creates a part equal to $\nu_1 + \nu_{\ell(\nu)} \ge 2a > a'$, contradicting the assumption that every part of $\alpha$ lies in $\{a, a'\}$.
+For the second claim, consider first any integers $a, a'$ with $1 \le a < a' < 2a$ (which forces $a \ge 2$), and suppose for contradiction that a composition $\alpha$ with parts in $\{a,a'\}$ satisfies $r_\alpha = r_\beta$ for some $\beta \notin \{\alpha, \alpha^\rev\}$. By~\cite[Theorem~4.1]{BTVW2006}, $\alpha$ decomposes via composition as $\alpha = \mu \circ \nu$ with $\mu$ and $\nu$ both nonsymmetric. In particular $\ell(\nu) \ge 2$ (a length-$1$ composition is symmetric) and $\mu$ is not all $1$'s (since $1^k$ is symmetric), so $\alpha$ is built from copies of $\nu$ via concatenation and near-concatenation with at least one near-concatenation. The first and last parts of $\alpha$ equal $\nu_1$ and $\nu_{\ell(\nu)}$, respectively, so $\nu_1, \nu_{\ell(\nu)} \in \{a, a'\}$. Meanwhile, any near-concatenation creates a part equal to $\nu_1 + \nu_{\ell(\nu)} \ge 2a > a'$, contradicting the assumption that every part of $\alpha$ lies in $\{a, a'\}$.
+
+For the remaining case $(a,a') = (1,2)$, recall that~\cite[Corollary~8]{TvW2018} requires the ribbon to be both row- and column-equitable (whereas arbitrary words in $\{1,2\}^*$ can violate uniqueness, e.g., $(1,2,1,1,1,2,1,2,2,1,1) = (1,2)\circ(1,2,1,1)$ and $(1,2,1,2,2,1,1,1,2,1,1) = (1,2)^\rev\circ(1,2,1,1)$). We prove directly that universal reachability of $w_0$ forces $\iota_{1,2}(w_0)$ to be column-equitable. If $n=0$ or $m=0$, there is only one word ($0^m$ or $1^n$), so the claim is trivial. Suppose $n \ge 1$ and $m \ge 1$. For any word $w$ with profile $p = (p_0,\dots,p_n)$, the column lengths of the ribbon $\iota_{1,2}(w)$ are
+\[
+  C_0 = p_0 + 1, \qquad C_j = p_j + 2 \;\; (1 \le j \le n-1), \qquad C_n = p_n + 1,
+\]
+summing to $2n + m$. Define $H(w) = \sum_{j=0}^n C_j^2$, which is reversal-invariant. Every valid adjacent transfer $M_i : (p_{i-1}, p_i) \mapsto (p_{i-1}+1, p_i-1)$ ($1 \le i \le n$) replaces $(C_{i-1}, C_i)$ by $(C_{i-1}+1, C_i-1)$. We claim $C_i \ge C_{i-1} + 1$ in every case:
+\begin{itemize}
+  \item If $1 \le i \le n-1$, the first $1$ of $\gamma = 0^{p_i-1}1\cdots$ occurs at position $p_i \ge 1$, while $\delta^\rev = 0^{p_{i-1}}1\cdots$ (if $i \ge 2$) or $0^{p_0}$ (if $i=1$) has no $1$'s in its first $p_{i-1}$ positions. If $p_i \le p_{i-1}$, then $p_i \le \min(\ell(\delta), \ell(\gamma))$ and $c_{p_i}(\delta^\rev) = 0 < 1 = c_{p_i}(\gamma)$, violating Definition~\ref{def:ct}. Thus $p_i \ge p_{i-1} + 1$, giving $C_i - C_{i-1} \ge p_i - p_{i-1} \ge 1$ (with an extra $+1$ when $i=1$).
+  \item If $i = n \ge 2$, then $\delta^\rev$ has its first $1$ at $p_{n-1}+1$ and $\gamma = 0^{p_n-1}$ has no $1$'s; Definition~\ref{def:ct} forces $p_n \ge p_{n-1} + 2$, so $C_n - C_{n-1} = p_n - p_{n-1} - 1 \ge 1$.
+  \item If $n = i = 1$, then $\delta^\rev = 0^{p_0}$ and $\gamma = 0^{p_1-1}$ both have no $1$'s, so Definition~\ref{def:ct}(1) forces $p_1 - 1 \ge p_0$, giving $C_1 - C_0 = p_1 - p_0 \ge 1$.
+\end{itemize}
+Hence $H(M_i w) - H(w) = -2(C_i - C_{i-1} - 1) \le 0$ for every valid transfer. Since $w \prect w_0$ for all $w$, it follows that $H(w_0) \le H(w)$ for all $w$. When $m \ge 2$, choosing any integer vector $(C_0^\circ, \dots, C_n^\circ)$ summing to $2n+m$ with $\max C_j^\circ - \min C_j^\circ \le 1$ gives $C_j^\circ \ge 2$ for all $j$, so $p_0^\circ = C_0^\circ - 1 \ge 1$, $p_j^\circ = C_j^\circ - 2 \ge 0$ ($1 \le j < n$), and $p_n^\circ = C_n^\circ - 1 \ge 1$ define a valid word $w_{\mathrm{bal}}$ that globally minimizes $\sum C_j^2$ among all integer vectors summing to $2n+m$. When $m = 1$, the profile $(1, 0, \dots, 0)$ gives column lengths $(2, \dots, 2, 1)$, which likewise achieves this global minimum. Therefore $H(w_0) \le H(w_{\mathrm{bal}})$ forces $\max C_j(w_0) - \min C_j(w_0) \le 1$, so $\iota_{1,2}(w_0)$ is both row- and column-equitable, and~\cite[Corollary~8]{TvW2018} yields $[\iota_{1,2}(w_0)] = \{\iota_{1,2}(w_0), \iota_{1,2}(w_0)^\rev\}$.
 \end{proof}
 
 \begin{remark}[Sharpness of $a' < 2a$]
@@ -182,7 +194,7 @@ Here $\mathbb{N} = \{0,1,2,\dots\}$. Reversal acts on these vectors by $p(w^\rev
 \begin{proposition}[Box Diagonal Identification]\label{prop:boxdiag}
 Let $n, m \ge 0$ be not both zero, and let $R = n+m$.
 \begin{enumerate}
-  \item For $m \ge 1$ and $a \ge 1$, the composition $\iota_{a,a+1}(\wmax(n,m))$ gives the row lengths of the box diagonal diagram $P_{R, Ra-m+1}$ (up to reversing row order). Moreover, $\wmax(n,m)$ has exactly $n$ ones and $m$ zeros, and its $R$-th letter is $0$.
+  \item For $m \ge 1$ and $a \ge 1$, the composition $\iota_{a,a+1}(\wmax(n,m))$ gives the row lengths of the box diagonal diagram $P_{R, Ra-m+1}$ (up to reversing row order). For $m=0$ and $n \ge 1$, $\iota_{a,a+1}(\wmax(n,0)) = (a+1)^n = P_{n, na+1}$. Moreover, for $m \ge 1$, $\wmax(n,m)$ has exactly $n$ ones and $m$ zeros, and its $R$-th letter is $0$.
   \item If $m = d(n+1)$ with $d \ge 1$, then $p(\wmax(n,m)) = (d, d, \dots, d) \in \mathbb{N}^{n+1}$.
   \item If $m \ge 2$ and $n = q(m-1)$ with $q \ge 0$, then $x(\wmax(n,m)) = (q, q, \dots, q) \in \mathbb{N}^{m-1}$.
   \item For $n = 2$ and $m = 3d + r$ ($d \ge 0$, $r \in \{0,1,2\}$, $m \ge 1$), the profile $p(\wmax(2,m))$ is $(d,d,d)$, $(d,d,d+1)$, or $(d+1,d,d+1)$ for $r=0,1,2$, respectively. For $n = 3$ and $m = 4d + r$ ($d \ge 0$, $r \in \{0,1,2,3\}$, $m \ge 1$), the profile $p(\wmax(3,m))$ is $(d,d,d,d)$, $(d,d,d,d+1)$, $(d+1,d,d,d+1)$, or $(d+1,d,d+1,d+1)$ for $r=0,1,2,3$, respectively.
@@ -206,9 +218,9 @@ Let $n, m \ge 0$ be not both zero, and let $R = n+m$.
     = a + \left\lfloor \frac{i(n+1)}{R} \right\rfloor - \left\lfloor \frac{(i-1)(n+1)}{R} \right\rfloor.
   \]
 \end{itemize}
-(When $S \ge R$, this also agrees directly with~\cite[Lemma~14(1)]{TvW2018}.) Since $0 < \frac{n+1}{R} \le 1$, the difference $\lfloor \frac{i(n+1)}{R} \rfloor - \lfloor \frac{(i-1)(n+1)}{R} \rfloor$ lies in $\{0,1\}$, and equals $1$ if and only if there exists $t \in \mathbb{Z}$ with $\frac{(i-1)(n+1)}{R} < t \le \frac{i(n+1)}{R}$, equivalently $i = \lceil tR/(n+1) \rceil$. Because $\frac{R}{n+1} = 1 + \frac{m-1}{n+1} \ge 1$ for $m \ge 1$, the integers $i_t = \lceil tR/(n+1) \rceil$ for $t = 1, \dots, n$ are strictly increasing and satisfy $1 \le i_1 < \dots < i_n \le R-1$ (as $nR/(n+1) = R - R/(n+1) \le R-1$), while $t \le 0$ gives $\le 0$ and $t \ge n+1$ gives $\ge R$. Thus $\wmax(n,m)$ has exactly $n$ ones (at $i_1, \dots, i_n$) and $m$ zeros (including position $R$), and $\iota_{a,a+1}(\wmax(n,m))$ gives the exact row lengths of $P_{R, Ra-m+1}$.
+(When $S \ge R$, this also agrees directly with~\cite[Lemma~14(1)]{TvW2018}.) Since $0 < \frac{n+1}{R} \le 1$, the difference $\lfloor \frac{i(n+1)}{R} \rfloor - \lfloor \frac{(i-1)(n+1)}{R} \rfloor$ lies in $\{0,1\}$, and equals $1$ if and only if there exists $t \in \mathbb{Z}$ with $\frac{(i-1)(n+1)}{R} < t \le \frac{i(n+1)}{R}$, equivalently $i = \lceil tR/(n+1) \rceil$. Because $\frac{R}{n+1} = 1 + \frac{m-1}{n+1} \ge 1$ for $m \ge 1$, the integers $i_t = \lceil tR/(n+1) \rceil$ for $t = 1, \dots, n$ are strictly increasing and satisfy $1 \le i_1 < \dots < i_n \le R-1$ (as $nR/(n+1) = R - R/(n+1) \le R-1$), while $t \le 0$ gives $\le 0$ and $t \ge n+1$ gives $\ge R$. For $m=0$ and $n \ge 1$, $S = na+1 = n(a+1) - n + 1$, so $\frac{S}{R} = (a+1) - \frac{n-1}{n}$ has $\lceil S/R \rceil = a+1$ and $\lfloor i/n \rfloor - \lfloor (i-1)/n \rfloor = 0$ for $1 \le i \le n-1$, giving $(a+1)^n = \iota_{a,a+1}(1^n)$. Thus for $m \ge 1$, $\wmax(n,m)$ has exactly $n$ ones (at $i_1, \dots, i_n$) and $m$ zeros (including position $R$), and $\iota_{a,a+1}(\wmax(n,m))$ gives the exact row lengths of $P_{R, Ra-m+1}$.
 
-(2) When $m = d(n+1)$ with $d \ge 1$, we have $R = (n+1)(d+1) - 1$, so for $1 \le t \le n$,
+(2) If $n = 0$ and $m = d \ge 1$, then $\wmax(0,d) = 0^d$ trivially has profile $(d)$. When $n \ge 1$ and $m = d(n+1)$ with $d \ge 1$, we have $R = (n+1)(d+1) - 1$, so for $1 \le t \le n$,
 \[
   i_t = \left\lceil t(d+1) - \frac{t}{n+1} \right\rceil = t(d+1),
 \]
@@ -277,9 +289,9 @@ Since $p_i = d + S_{i+1} - S_i \ge d \ge 1$, the $i$-th occurrence of $1$ in $w$
 Then $\delta^\rev = 0^{p_{i-1}} 1 \cdots 1 0^{p_0}$ contains $i-1$ ones, $\gamma$ contains $n-i$ ones, and their lengths are
 \[
   \ell(\delta) = \sum_{j=0}^{i-1} p_j + (i-1) = i(d+1) + S_i - 1, \qquad
-  \ell(\gamma) = \sum_{j=i}^{n} p_j - 1 + (n-i) = (n+1-i)(d+1) - S_i - 1.
+  \ell(\gamma) = \sum_{j=i}^{n} p_j - 1 + (n-i) = (n+1-i)d - S_i - 1 + (n-i) = (n+1-i)(d+1) - S_i - 2.
 \]
-Note $\ell(\gamma) \ge (d+1) + 1 - 1 = d+1 \ge 2 > 0$.
+(As a consistency check, $\ell(\delta) + \ell(\gamma) = (n+1)(d+1) - 3 = R - 2$.) Since $i \le n$, $d \ge 1$, and $S_i \le -1$, we have $\ell(\gamma) \ge (d+1) + 1 - 2 = d \ge 1 > 0$.
 
 For $1 \le t \le i-1$, let $a_t$ be the position of the $t$-th $1$ in $\delta^\rev$; for $1 \le t \le n-i$, let $b_t$ be the position of the $t$-th $1$ in $\gamma$. Explicitly,
 \[
@@ -290,11 +302,11 @@ For every $1 \le t \le \min(i-1, n-i)$,~\eqref{eq:thm1-leftmost} gives $S_{i-t} 
 \begin{equation}\label{eq:thm1-bat}
   b_t - a_t = (S_{i+t} - S_i) + (S_{i-t} - S_i) - 1 \ge 0 + 1 - 1 = 0.
 \end{equation}
-Thus $c_r(\delta^\rev) \ge c_r(\gamma)$ holds for all $r \ge 1$ such that $c_r(\gamma) \le \min(i-1, n-i)$. We now verify Definition~\ref{def:ct} by comparing $2i$ with $n+1$.
+Thus $c_r(\delta^\rev) \ge c_r(\gamma)$ holds for all $1 \le r \le \min(\ell(\delta), \ell(\gamma))$ such that $c_r(\gamma) \le \min(i-1, n-i)$. We now verify Definition~\ref{def:ct} by comparing $2i$ with $n+1$.
 
 \medskip
 \noindent\emph{Case 1: $2i \le n+1$.}
-Then $\ell(\gamma) - \ell(\delta) = (n+1-2i)(d+1) - 2S_i \ge 0 + 2 = 2 > 0$, so $\ell(\gamma) \ge \ell(\delta)$. Moreover $i-1 \le n-i$. If $2i = n+1$, then $n-i = i-1$, so $c_r(\gamma) \le i-1$ for all $r$, and~\eqref{eq:thm1-bat} directly gives $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \ell(\delta)$. If $2i \le n$, then $b_i$ exists and satisfies
+Then $\ell(\gamma) - \ell(\delta) = (n+1-2i)(d+1) - 2S_i - 1 \ge 0 + 2 - 1 = 1 > 0$, so $\ell(\gamma) \ge \ell(\delta)$. Moreover $i-1 \le n-i$. If $2i = n+1$, then $n-i = i-1$, so $c_r(\gamma) \le i-1$ for all $r$, and~\eqref{eq:thm1-bat} directly gives $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \ell(\delta)$. If $2i \le n$, then $b_i$ exists and satisfies
 \[
   b_i - \ell(\delta) = \bigl(i(d+1) + S_{2i} - S_i - 1\bigr) - \bigl(i(d+1) + S_i - 1\bigr) = (S_{2i} - S_i) + (-S_i) \ge 0 + 1 = 1.
 \]
@@ -305,10 +317,10 @@ Hence $b_i > \ell(\delta)$, so $c_r(\gamma) \le i-1$ for every $1 \le r \le \ell
 Here $n-i < i-1$, so $c_r(\gamma) \le n-i$ for all $r$, and~\eqref{eq:thm1-bat} gives $c_r(\delta^\rev) \ge c_r(\gamma)$ for all $1 \le r \le \min(\ell(\delta), \ell(\gamma))$. If $\ell(\gamma) \ge \ell(\delta)$, Definition~\ref{def:ct}(1) holds. If $\ell(\gamma) < \ell(\delta)$, we need only verify strictness at $r = \ell(\gamma)$. Since $2i \ge n+2$, we have $n-i+1 \le i-1$, so $a_{n-i+1}$ exists. Putting $u = 2i - (n+1)$, we have $1 \le u \le i-1$, so $S_u > S_i$ by~\eqref{eq:thm1-leftmost}. Computing,
 \begin{align*}
   \ell(\gamma) - a_{n-i+1}
-  &= \bigl((n+1-i)(d+1) - S_i - 1\bigr) - \bigl((n+1-i)(d+1) + S_i - S_u\bigr) \\
-  &= (S_u - S_i) + (-S_i) - 1 \ge 1 + 1 - 1 = 1.
+  &= \bigl((n+1-i)(d+1) - S_i - 2\bigr) - \bigl((n+1-i)(d+1) + S_i - S_u\bigr) \\
+  &= (S_u - S_i) + (-S_i) - 2 \ge 1 + 1 - 2 = 0.
 \end{align*}
-Thus $a_{n-i+1} < \ell(\gamma)$, giving $c_{\ell(\gamma)}(\delta^\rev) \ge n-i+1 > n-i = c_{\ell(\gamma)}(\gamma)$. Therefore Definition~\ref{def:ct}(2) holds strictly.
+Thus $a_{n-i+1} \le \ell(\gamma)$, giving $c_{\ell(\gamma)}(\delta^\rev) \ge n-i+1 > n-i = c_{\ell(\gamma)}(\gamma)$. Therefore Definition~\ref{def:ct}(2) holds strictly.
 
 \medskip
 In both cases $\delta 1 0 \gamma \to \delta 0 1 \gamma$ is a valid binary cell-transfer. It replaces $(p_{i-1}, p_i)$ by $(p_{i-1}+1, p_i-1)$, leaving all $S_k$ unchanged for $k \ne i$ and replacing $S_i$ by $S_i + 1$. Since $S_i \le -1$, we have $|S_i + 1| = |S_i| - 1$, so $\Psi$ decreases by exactly $1$. By induction on $\Psi(p)$ and Proposition~\ref{prop:boxdiag}(2), $w \prect \wmax(n,m)$ for all $w$, proving Theorem~\ref{thm:divisible-m}. \qed
@@ -348,7 +360,7 @@ Notice $\alpha_i = \ell(\delta)$ and $\beta_{m-1-i} = \ell(\gamma)$. For every $
 \begin{equation}\label{eq:thm2-alphabeta}
   \alpha_t - \beta_t = (U_i - U_{i-t}) + (U_i - U_{i+t}) - 1 \ge 1 + 0 - 1 = 0.
 \end{equation}
-Hence $z_r(\delta^\rev) \le z_r(\gamma)$ holds for every $r \ge 1$ such that $z_r(\delta^\rev) \le \min(i, m-1-i)$. We recall that $c_r(\delta^\rev) \ge c_r(\gamma) \iff z_r(\delta^\rev) \le z_r(\gamma)$ and similarly for strict inequality.
+Hence $z_r(\delta^\rev) \le z_r(\gamma)$ holds for every $1 \le r \le \min(\ell(\delta), \ell(\gamma))$ such that $z_r(\delta^\rev) \le \min(i, m-1-i)$. We recall that $c_r(\delta^\rev) \ge c_r(\gamma) \iff z_r(\delta^\rev) \le z_r(\gamma)$ and similarly for strict inequality.
 
 \medskip
 \noindent\emph{Case 1: $2i \le m-1$.}
@@ -488,7 +500,7 @@ When no such sequence applies, either $x_1 = x_2$ or ($x_1 = x_2 + 1$ and $x_0 =
 
 \section{Boundary of Adjacent Cell-Transfer: Data for Proposition~\texorpdfstring{\ref{prop:census}}{5}}
 
-The finite exact-integer census establishing Proposition~\ref{prop:census} is executed by \texttt{verify\_zero\_float.py} (AST count $(0,0,0)$ confirming zero floating-point literals, types, or calls; archived output in \texttt{certificates/results.json}). The smallest parameter pair outside the combined coverage of Theorems~\ref{thm:small-n} and~\ref{thm:small-m} is $(n,m) = (4,6)$ ($R = 10$). Table~\ref{tab:census} summarizes all finite checks archived in \texttt{certificates/results.json}.
+The finite exact-integer census establishing Proposition~\ref{prop:census} is executed by \texttt{verify\_zero\_float.py} (AST count $(0,0,0)$ confirming zero floating-point literals, types, or calls; archived output in \texttt{certificates/results.json}). The smallest parameter pair outside the combined coverage of Theorems~\ref{thm:small-n} and~\ref{thm:small-m} is $(n,m) = (4,6)$ ($R = 10$). Note that the loopless graph $G_{n,m}$ is always acyclic: specializing to $(a,a')=(2,3)$, every valid transfer is Schur-nondecreasing by Lemma~\ref{lem:bin-red}, while distinct reversal classes have distinct ribbon Schur functions by Corollary~\ref{cor:uniq} (since $2 < 3 < 4$), so every non-loop edge is strictly Schur-increasing. Consequently, every vertex of $G_{n,m}$ reaches at least one sink, and having a unique sink implies universal reachability in $G_{n,m}$ (while at $(6,8)$, every vertex reaches one of the three sinks below). Table~\ref{tab:census} summarizes all finite checks archived in \texttt{certificates/results.json}.
 
 \begin{table}[ht]
 \centering
@@ -513,12 +525,13 @@ Direct Pieri checks ($a=2, a'=3, R \le 8$, $28$ posets) & 269 & 269 \\
 \end{tabular}
 \end{table}
 
-At the sole exception $(n,m) = (6,8)$ ($R=14$, $1{,}519$ reversal classes), the sinks of $G_{6,8}$ are
+At the sole exception in this finite domain, $(n,m) = (6,8)$ ($R=14$, $1{,}519$ reversal classes), the sinks of $G_{6,8}$ are represented (lexicographically least in each reversal class) by
 \begin{align*}
-  \wmax(6,8) &= 00101010101010, \\
+  \wmax(6,8)^\rev &= 00101010101010, \\
   s_1 &= 01010011001010, \\
-  s_3 &= 00101100110100.
+  s_3 &= 00101100110100,
 \end{align*}
+where $\wmax(6,8) = 01010101010100$ by~\eqref{eq:wmax-def}.
 Expanding $r_{\iota_{1,2}(w)}$ into the Schur basis via exact integer Pieri multiplication ($N = 20$) yields $345$, $342$, and $344$ nonzero Schur terms for $\wmax(6,8)$, $s_1$, and $s_3$, respectively, and:
 \begin{itemize}
   \item $r_{\iota_{1,2}(\wmax(6,8))} - r_{\iota_{1,2}(s_1)}$: $322$ positive coefficients, $0$ negative coefficients, minimum coefficient $0$, sum of coefficient differences $102780$ (the reverse difference has $322$ negative coefficients and minimum $-1957$);
@@ -552,14 +565,14 @@ Electron.\ J.\ Combin.\ \textbf{25}(2) (2018), Paper P2.30 (arXiv:1711.10000v2).
 
 \section{Separation of Analytical Proofs, Exact Computations, Numerical Checks, and Lean Formalization}
 
-To make verification boundaries explicit, we separate the four verification layers accompanying this manuscript (all archived in the public MIT repository):
+To make verification boundaries explicit, we separate the four verification layers accompanying this manuscript (archived at \url{https://github.com/lluiseriksson/equitable-ribbon-schur-maximality} under the MIT license):
 
 \begin{enumerate}
   \sloppy
-  \item \textbf{Analytical proofs} (Sections~2-4): Lemma~\ref{lem:bin-red}, Corollary~\ref{cor:uniq}, Lemma~\ref{lem:endpoint}, Proposition~\ref{prop:boxdiag}, and Theorems~\ref{thm:divisible-m}, \ref{thm:divisible-n}, \ref{thm:small-n}, and~\ref{thm:small-m} are proved unconditionally by hand for all integers $a' > a \ge 1$ and all stated $n, m, d, q$, relying only on~\cite[Theorem~4.1]{BTVW2006} and~\cite[Definition~9, Theorem~33]{TvW2018}.
+  \item \textbf{Analytical proofs} (Sections~2-4): Lemma~\ref{lem:bin-red}, Corollary~\ref{cor:uniq}, Lemma~\ref{lem:endpoint}, Proposition~\ref{prop:boxdiag}, and Theorems~\ref{thm:divisible-m}, \ref{thm:divisible-n}, \ref{thm:small-n}, and~\ref{thm:small-m} are proved unconditionally by hand for all integers $a' > a \ge 1$ and all stated $n, m, d, q$, relying on~\cite[Theorem~4.1]{BTVW2006} and~\cite[Corollary~8, Definition~9, Corollary~15, Theorem~33]{TvW2018} (Corollary~8 enters in Corollary~\ref{cor:uniq} for $(a,a')=(1,2)$ after proving column-equitability; Corollary~15 is cited only for the equitability and nonconsecutive-alphabet remarks in Section~1).
   \item \textbf{Finite exact-integer Python verification} (\texttt{verify\_zero\_float.py}, \texttt{tests/}): Uses exact integer arithmetic (AST count $(0,0,0)$ for floats) and establishes Proposition~\ref{prop:census} over its stated finite domain ($112$ pairs with $R \in [4,16]$, $\min(n,m) \le 6$ for $R \in \{15,16\}$, and $(6,8)$ Pieri expansion at $(a,a')=(1,2)$ only). It also checks finite slices of Proposition~\ref{prop:boxdiag} and Theorems~\ref{thm:divisible-m} to~\ref{thm:small-m} as listed in Table~\ref{tab:census}, and \texttt{pytest -W error} passes $8$ regression tests.
   \item \textbf{High-precision numerical cross-check} (\texttt{hp\_check.py}): Performs a 50-digit \texttt{mpmath} numerical cross-check of the box-diagonal ceiling formula ($117$ checks) and hook-length/determinant standard Young tableau counts for small ribbons and the $(6,8)$ sink words at $N=20$ (relative error $0.0$ to 50 digits). This is solely a high-precision numerical cross-check and does not prove exactness.
-  \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization} (\texttt{lean/}): Built with zero Mathlib dependencies, \texttt{warningAsError := true}, and checked by \texttt{AuditAxioms.lean} and \texttt{leanchecker (fresh mode)}. All $45$ audited declarations depend only on a subset of \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (no \texttt{sorryAx} or custom axioms). \emph{Exact scope:} the Lean development formalizes the core discrete arithmetic lemmas, the binary sign-invariance step, leftmost extremizer existence, the $L^1$ prefix-sum potential drop, the exact sink classifications and quadratic/lexicographic potential drops for $n \in \{2,3\}$ and $m \in \{3,4,5\}$, and kernel-decided checks that $\wmax(6,8)$, $s_1$, and $s_3$ are sinks of $G_{6,8}$. It does \emph{not} formalize symmetric functions, Schur-positivity, Pieri's rule,~\cite[Theorem~4.1]{BTVW2006},~\cite[Theorem~33]{TvW2018}, or the full $112$-pair census of Proposition~\ref{prop:census}.
+  \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization} (\texttt{lean/}): Built with zero Mathlib dependencies, \texttt{warningAsError := true}, and checked by \texttt{AuditAxioms.lean} and \texttt{leanchecker (fresh mode)}. All $45$ audited declarations depend only on a subset of \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (no \texttt{sorryAx} or custom axioms). \emph{Exact scope:} the Lean development formalizes the core discrete arithmetic lemmas, the binary sign-invariance step, leftmost extremizer existence, the $L^1$ prefix-sum potential drop, the exact sink classifications and quadratic/lexicographic potential drops for $n \in \{2,3\}$ and $m \in \{3,4,5\}$, and kernel-decided checks that $\wmax(6,8)$, $s_1$, and $s_3$ are sinks of $G_{6,8}$. It does \emph{not} formalize symmetric functions, Schur-positivity, Pieri's rule,~\cite[Theorem~4.1]{BTVW2006},~\cite[Theorem~33]{TvW2018}, the full induction arguments connecting word operations to universal reachability, or the full $112$-pair census of Proposition~\ref{prop:census}.
 \end{enumerate}
 
 Table~\ref{tab:lean} lists all $45$ declarations verified by \texttt{lean/AuditAxioms.lean} verbatim, together with their exact axiom footprints.
@@ -588,18 +601,18 @@ Declaration (in \texttt{EquitableRibbons}) & Statement & Axioms \\
 \texttt{exists\_leftmost\_max} & Leftmost maximum exists & \texttt{p, C, Q} \\
 \texttt{thm1\_gap\_ineq} & $(S_r-S_i)+(S_l-S_i) \ge 1$ & \texttt{p, Q} \\
 \texttt{thm1\_p\_next\_pos} & $d+S_{i+1}-S_i \ge 1$ & \texttt{p, Q} \\
-\texttt{thm1\_len\_ge} & Length bound, Thm.~\ref{thm:divisible-m} Case~1 & \texttt{p, Q} \\
+\texttt{thm1\_len\_ge} & Length diff.\ bound, Thm.~\ref{thm:divisible-m} Case~1 & \texttt{p, Q} \\
 \texttt{thm1\_k\_i\_gt\_ell} & $(S_{2i}-S_i)+(-S_i) \ge 1$ & \texttt{p, Q} \\
 \texttt{thm1\_strict\_lt} & $(S_{\mathrm{end}}-S_i)+(S_u-S_i) \ge 2$ & \texttt{p, Q} \\
-\texttt{thm1\_ell\_gamma\_pos} & $d-S_n \ge 2$ & \texttt{p, Q} \\
+\texttt{thm1\_ell\_gamma\_pos} & $d-S_n \ge 2$ ($d \ge 1, S_n \le -1$) & \texttt{p, Q} \\
 \texttt{thm2\_gap\_ineq} & $(U_i-U_l)+(U_i-U_r) \ge 1$ & \texttt{p, Q} \\
 \texttt{thm2\_x\_pos} & $q+U_i-U_l \ge 2$ & \texttt{p, Q} \\
 \texttt{thm2\_eq\_len\_strict} & $2U_i-1 \ge 1$ & \texttt{p, Q} \\
 \texttt{thm2\_gt\_len\_strict} & $(U_i-U_u)+U_i \ge 2$ & \texttt{p, Q} \\
-\texttt{n2\_sink\_classification} & Sink profiles, $n=2$ mod $3$ & \texttt{p, C, Q} \\
+\texttt{n2\_sink\_classification} & Sink profiles, $n=2$, $m$ mod $3$ & \texttt{p, C, Q} \\
 \texttt{n2\_m1\_drop} & $\Phi_2$ drop for $M_1$ & \texttt{p, Q} \\
 \texttt{n2\_m2\_drop} & $\Phi_2$ drop for $M_2$ & \texttt{p, Q} \\
-\texttt{n3\_sink\_classification} & Sink profiles, $n=3$ mod $4$ & \texttt{p, C, Q} \\
+\texttt{n3\_sink\_classification} & Sink profiles, $n=3$, $m$ mod $4$ & \texttt{p, C, Q} \\
 \texttt{n3\_m1\_drop} & $\Phi_3$ drop for $M_1$ & \texttt{p, Q} \\
 \texttt{n3\_m2\_ge2\_drop} & $\Phi_3$ drop for $M_2$ ($p_2 \ge p_1+2$) & \texttt{p, Q} \\
 \texttt{n3\_m3\_drop} & $\Phi_3$ drop for $M_3$ & \texttt{p, Q} \\
@@ -608,10 +621,10 @@ Declaration (in \texttt{EquitableRibbons}) & Statement & Axioms \\
 \texttt{n3\_multi\_d1d12\_drop} & $\Phi_3$ drop, $(d+1,d,d+1,d+2)$ & \texttt{p, Q} \\
 \texttt{m3\_sink\_classification} & Sink gaps, $m=3$ & \texttt{p, C, Q} \\
 \texttt{m3\_drop} & $x_0^2+x_1^2$ drop, $x_0 \ge x_1+2$ & \texttt{p, Q} \\
-\texttt{m4\_sink\_classification} & Sink gaps, $m=4$ mod $3$ & \texttt{p, C, Q} \\
+\texttt{m4\_sink\_classification} & Sink gaps, $m=4$, $n$ mod $3$ & \texttt{p, C, Q} \\
 \texttt{m4\_g1\_drop} & $\Phi_4^{\mathrm{gap}}$ drop for $G_1$ & \texttt{p, Q} \\
 \texttt{m4\_g2\_drop} & $\Phi_4^{\mathrm{gap}}$ drop for $G_2$ & \texttt{p, Q} \\
-\texttt{m5\_sink\_classification} & Sink gaps, $m=5$ mod $4$ & \texttt{p, C, Q} \\
+\texttt{m5\_sink\_classification} & Sink gaps, $m=5$, $n$ mod $4$ & \texttt{p, C, Q} \\
 \texttt{m5\_g1\_drop} & $\Phi_5^{\mathrm{gap}}$ drop for $G_1$ & \texttt{p, Q} \\
 \texttt{m5\_g2\_ge2\_drop} & $\Phi_5^{\mathrm{gap}}$ drop for $G_2$ ($x_1 \ge x_2+2$) & \texttt{p, Q} \\
 \texttt{m5\_g3\_drop} & $\Phi_5^{\mathrm{gap}}$ drop for $G_3$ & \texttt{p, Q} \\
