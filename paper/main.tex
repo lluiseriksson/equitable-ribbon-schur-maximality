@@ -500,7 +500,7 @@ When no such sequence applies, either $x_1 = x_2$ or ($x_1 = x_2 + 1$ and $x_0 =
 
 \section{Boundary of Adjacent Cell-Transfer: Data for Proposition~\texorpdfstring{\ref{prop:census}}{5}}
 
-The finite exact-integer census establishing Proposition~\ref{prop:census} is executed by \texttt{verify\_zero\_float.py} (using exact integer arithmetic, with an auxiliary AST check reporting $(0,0,0)$ for floating-point literals, direct \texttt{float} calls, and imports of \texttt{numpy}, \texttt{scipy}, or \texttt{mpmath}; archived output in \texttt{certificates/results.json}). The smallest parameter pair outside the combined coverage of Theorems~\ref{thm:small-n} and~\ref{thm:small-m} is $(n,m) = (4,6)$ ($R = 10$). Note that the loopless graph $G_{n,m}$ is always acyclic: specializing to $(a,a')=(2,3)$, every valid transfer is Schur-nondecreasing by Lemma~\ref{lem:bin-red}, while distinct reversal classes have distinct ribbon Schur functions by Corollary~\ref{cor:uniq} (since $2 < 3 < 4$), so every non-loop edge is strictly Schur-increasing. Consequently, every vertex of $G_{n,m}$ reaches at least one sink, and having a unique sink implies universal reachability in $G_{n,m}$ (while at $(6,8)$, every vertex reaches one of the three sinks below). Table~\ref{tab:census} summarizes all finite checks archived in \texttt{certificates/results.json}.
+The finite exact-integer census establishing Proposition~\ref{prop:census} is executed by \texttt{verify\_zero\_float.py} using exact integer arithmetic (an auxiliary AST diagnostic reports $(0,0,0)$ for float literals, direct \texttt{float} calls, and \texttt{numpy}/\texttt{scipy}/\texttt{mpmath} imports; archived output in \texttt{certificates/results.json}). The smallest parameter pair outside the combined coverage of Theorems~\ref{thm:small-n} and~\ref{thm:small-m} is $(n,m) = (4,6)$ ($R = 10$). Note that the loopless graph $G_{n,m}$ is always acyclic: specializing to $(a,a')=(2,3)$, every valid transfer is Schur-nondecreasing by Lemma~\ref{lem:bin-red}, while distinct reversal classes have distinct ribbon Schur functions by Corollary~\ref{cor:uniq} (since $2 < 3 < 4$), so every non-loop edge is strictly Schur-increasing. Consequently, every vertex of $G_{n,m}$ reaches at least one sink, and having a unique sink implies universal reachability in $G_{n,m}$ (while at $(6,8)$, every vertex reaches one of the three sinks below). Table~\ref{tab:census} summarizes all finite checks archived in \texttt{certificates/results.json}.
 
 \begin{table}[ht]
 \centering
@@ -565,7 +565,7 @@ Electron.\ J.\ Combin.\ \textbf{25}(2) (2018), Paper P2.30 (arXiv:1711.10000v2).
 
 \section{Separation of Analytical Proofs, Exact Computations, Numerical Checks, and Lean Formalization}
 
-To make verification boundaries explicit, we separate the four verification layers accompanying this manuscript (archived under the MIT license in \texttt{lluiseriksson/equitable-ribbon-schur-maximality} on GitHub):
+To make verification boundaries explicit, we separate the four verification layers accompanying this manuscript (MIT license; GitHub user \texttt{lluiseriksson}, repository \texttt{equitable-ribbon-schur-maximality}):
 
 \begin{enumerate}
   \sloppy
