@@ -287,10 +287,10 @@ Since $p_i = d + S_{i+1} - S_i \ge d \ge 1$, the $i$-th occurrence of $1$ in $w$
   \gamma = 0^{p_i - 1} 1 0^{p_{i+1}} \cdots 1 0^{p_n}.
 \]
 Then $\delta^\rev = 0^{p_{i-1}} 1 \cdots 1 0^{p_0}$ contains $i-1$ ones, $\gamma$ contains $n-i$ ones, and their lengths are
-\[
-  \ell(\delta) = \sum_{j=0}^{i-1} p_j + (i-1) = i(d+1) + S_i - 1, \qquad
-  \ell(\gamma) = \sum_{j=i}^{n} p_j - 1 + (n-i) = (n+1-i)d - S_i - 1 + (n-i) = (n+1-i)(d+1) - S_i - 2.
-\]
+\begin{align*}
+  \ell(\delta) &= \sum_{j=0}^{i-1} p_j + (i-1) = i(d+1) + S_i - 1, \\
+  \ell(\gamma) &= \sum_{j=i}^{n} p_j - 1 + (n-i) = (n+1-i)d - S_i - 1 + (n-i) = (n+1-i)(d+1) - S_i - 2.
+\end{align*}
 (As a consistency check, $\ell(\delta) + \ell(\gamma) = (n+1)(d+1) - 3 = R - 2$.) Since $i \le n$, $d \ge 1$, and $S_i \le -1$, we have $\ell(\gamma) \ge (d+1) + 1 - 2 = d \ge 1 > 0$.
 
 For $1 \le t \le i-1$, let $a_t$ be the position of the $t$-th $1$ in $\delta^\rev$; for $1 \le t \le n-i$, let $b_t$ be the position of the $t$-th $1$ in $\gamma$. Explicitly,
@@ -565,7 +565,7 @@ Electron.\ J.\ Combin.\ \textbf{25}(2) (2018), Paper P2.30 (arXiv:1711.10000v2).
 
 \section{Separation of Analytical Proofs, Exact Computations, Numerical Checks, and Lean Formalization}
 
-To make verification boundaries explicit, we separate the four verification layers accompanying this manuscript (archived at \url{https://github.com/lluiseriksson/equitable-ribbon-schur-maximality} under the MIT license):
+To make verification boundaries explicit, we separate the four verification layers accompanying this manuscript (archived under the MIT license at \nolinkurl{github.com/lluiseriksson/equitable-ribbon-schur-maximality}):
 
 \begin{enumerate}
   \sloppy
